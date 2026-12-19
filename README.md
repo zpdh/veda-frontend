@@ -2,7 +2,7 @@
 
 Web client for **Veda**, a Monumenta data tracker. It presents:
 
-- **Leaderboards** for every Monumenta objective, grouped by category with a searchable picker, paginated scores and shareable URLs.
+- **Leaderboards** for every Monumenta objective, filtered by category with a searchable picker, infinite-scroll scores and shareable URLs.
 - **Global Veda weight** standings as the default leaderboard view.
 - **Player profiles** with Veda weight, global rank, board entries, top-10 badges and per-objective rankings.
 - **Achievement progress** (completed advancements against the current eligible total) on player profiles.
@@ -23,11 +23,14 @@ Web client for **Veda**, a Monumenta data tracker. It presents:
 | Route | Description |
 | --- | --- |
 | `/` | Home page with links to leaderboards and players |
-| `/leaderboards?objective=&category=&page=` | Global weight board or an objective leaderboard |
+| `/leaderboards?objective=` | Global weight board or an objective leaderboard |
 | `/players?q=` | Player search |
 | `/players/:playerName` | Player profile |
 
-The app calls the backend under `/api/v1` (`/leaderboards`, `/leaderboards/weight`, `/leaderboards/{objective}`, `/players`, `/players/{player}`, `/players/{player}/achievements`).
+Category selection is local UI state that narrows the leaderboard list; it is
+not stored in the URL. Only `objective` is shareable.
+
+The app calls the backend under `/api/v1` (`/leaderboards`, `/leaderboards/weight`, `/leaderboards/{objective}`, `/players`, `/players/{player}`, `/players/{player}/head`, `/players/{player}/achievements`).
 
 ## Project structure
 
@@ -35,7 +38,7 @@ The app calls the backend under `/api/v1` (`/leaderboards`, `/leaderboards/weigh
 src/
   app/          # Router, layout, providers, error/not-found pages
   core/         # API client, shared components, hooks, lib helpers, styles/tokens
-  features/     # home, leaderboards, players, advancements (api/components/pages)
+  features/     # home, leaderboards, players (api/components/pages)
   test/         # Vitest setup and MSW handlers/server
 e2e/            # Playwright smoke specs and mocked API support
 scripts/        # check-colors.mjs design token / contrast checker
@@ -79,9 +82,9 @@ public/         # Static assets (favicon)
 
 ## Deployment
 
-- **Vercel** (`vercel.json`): SPA rewrite to `/index.html` for client routes (API paths excluded) and immutable long-term caching for `/assets/*`.
+- **Vercel** (`vercel.json`): SPA rewrite to `/index.html` for client routes (API paths excluded) and immutable long-term caching for `/assets/*`. Set `VITE_API_URL` to the backend origin (and `CORS_ORIGINS` on the backend) for split deployments, or proxy `/api/*` to the backend at the edge.
 - **Docker** (`Dockerfile`): multi-stage build on `node:24-alpine`; pass `--build-arg VITE_API_URL=...` to bake the API URL into the bundle. Runtime image is `nginx:alpine`.
-- **nginx** (`nginx.conf`): SPA fallback to `index.html`, gzip for text/CSS/JS/JSON/SVG, immutable caching for `/assets/`, and `no-cache` for `index.html`.
+- **nginx** (`nginx.conf`): proxies `/api/` to the compose `backend` service on port 8000, SPA fallback to `index.html`, gzip for text/CSS/JS/JSON/SVG, immutable caching for `/assets/`, and `no-cache` for `index.html`.
 
 ## CI
 
