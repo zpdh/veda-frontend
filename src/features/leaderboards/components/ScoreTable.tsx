@@ -20,9 +20,9 @@ export function ScoreTable({
   return (
     <Table>
       <caption className="sr-only">{caption}</caption>
-      <TableHeader className="sticky top-0 z-10 bg-surface-raised">
-        <TableRow>
-          <TableHead className="w-20">Rank</TableHead>
+      <TableHeader className="sticky top-0 z-10 bg-surface-subtle">
+        <TableRow className="hover:bg-transparent">
+          <TableHead className="w-16">Rank</TableHead>
           <TableHead>Player</TableHead>
           <TableHead className="text-right">Score</TableHead>
         </TableRow>

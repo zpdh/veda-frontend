@@ -19,7 +19,7 @@ export function TableHeader({
   className,
   ...props
 }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={cn("bg-surface-raised", className)} {...props} />;
+  return <thead className={cn("bg-surface-subtle", className)} {...props} />;
 }
 
 export function TableBody({
@@ -52,10 +52,7 @@ export function TableHead({
   return (
     <th
       scope={scope}
-      className={cn(
-        "px-4 py-3 text-xs font-semibold tracking-wider text-muted uppercase",
-        className,
-      )}
+      className={cn("mono-label px-3 py-2.5 text-muted", className)}
       {...props}
     />
   );
@@ -65,5 +62,5 @@ export function TableCell({
   className,
   ...props
 }: TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("px-4 py-3 align-middle", className)} {...props} />;
+  return <td className={cn("px-3 py-2.5 align-middle", className)} {...props} />;
 }

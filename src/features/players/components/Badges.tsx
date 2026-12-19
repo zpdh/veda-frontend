@@ -34,7 +34,7 @@ export const Badges = memo(function Badges({ entries, className }: BadgesProps) 
   return (
     <ul
       aria-label="Top-10 board badges"
-      className={cn("flex flex-wrap gap-2", className)}
+      className={cn("flex flex-wrap gap-1.5", className)}
     >
       {topEntries.map((entry) => {
         const rankClasses = rankBadgeClasses[entry.rank] ?? neutralBadgeClasses;
@@ -44,11 +44,11 @@ export const Badges = memo(function Badges({ entries, className }: BadgesProps) 
               to={`/leaderboards?objective=${encodeURIComponent(entry.objective)}`}
               aria-label={`${formatRank(entry.rank)} on ${entry.displayName}`}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-pill border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+                "inline-flex items-center gap-1.5 rounded-none border px-2 py-1 font-mono text-label font-medium tracking-[0.04em] transition-colors duration-150 ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
                 rankClasses,
               )}
             >
-              <span className="tabular-nums">{formatRank(entry.rank)}</span>
+              <span className="font-semibold tabular-nums">{formatRank(entry.rank)}</span>
               <span>{entry.displayName}</span>
             </Link>
           </li>

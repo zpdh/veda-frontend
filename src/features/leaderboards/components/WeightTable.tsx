@@ -18,13 +18,13 @@ const WeightRow = memo(function WeightRow({ entry }: { entry: WeightEntry }) {
   const badgeVariant = rankBadgeVariant(entry.rank);
   return (
     <TableRow className={cn("content-auto", rankRowClassName(entry.rank))}>
-      <TableCell className="w-20">
+      <TableCell className="w-16">
         {badgeVariant ? (
           <Badge variant={badgeVariant} className="tabular-nums">
             {formatRank(entry.rank)}
           </Badge>
         ) : (
-          <span className="text-sm tabular-nums text-muted">
+          <span className="font-mono text-xs tabular-nums text-muted">
             {formatRank(entry.rank)}
           </span>
         )}
@@ -37,7 +37,7 @@ const WeightRow = memo(function WeightRow({ entry }: { entry: WeightEntry }) {
           {entry.player}
         </Link>
       </TableCell>
-      <TableCell className="text-right font-medium tabular-nums text-primary">
+      <TableCell className="text-right font-mono text-sm font-semibold tabular-nums text-primary">
         {formatWeight(entry.weight)}
       </TableCell>
     </TableRow>
@@ -56,9 +56,9 @@ export function WeightTable({
   return (
     <Table>
       <caption className="sr-only">{caption}</caption>
-      <TableHeader className="sticky top-0 z-10 bg-surface-raised">
-        <TableRow>
-          <TableHead className="w-20">Rank</TableHead>
+      <TableHeader className="sticky top-0 z-10 bg-surface-subtle">
+        <TableRow className="hover:bg-transparent">
+          <TableHead className="w-16">Rank</TableHead>
           <TableHead>Player</TableHead>
           <TableHead className="text-right">Weight</TableHead>
         </TableRow>

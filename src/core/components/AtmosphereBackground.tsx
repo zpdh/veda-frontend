@@ -27,7 +27,10 @@ export function AtmosphereBackground({
 }: AtmosphereBackgroundProps) {
   const source = SOURCES[variant];
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[68vh] max-h-[720px] min-h-[420px] overflow-hidden"
+    >
       <img
         src={source.src}
         srcSet={source.srcSet}
@@ -39,6 +42,7 @@ export function AtmosphereBackground({
       />
       <div className="atmosphere-overlay" />
       <div className="atmosphere-overlay-side" />
+      <div className="hero-grid absolute inset-0" />
     </div>
   );
 }

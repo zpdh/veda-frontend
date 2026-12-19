@@ -26,13 +26,13 @@ const RankingRow = memo(function RankingRow({ entry }: RankingRowProps) {
   const category = categoryToken(entry.category);
   return (
     <TableRow className="content-auto hover:bg-surface-hover">
-      <TableCell className="font-medium text-primary tabular-nums">
+      <TableCell className="font-mono text-xs font-medium text-secondary tabular-nums">
         {formatRank(entry.rank)}
       </TableCell>
       <TableCell>
         <Link
           to={`/leaderboards?objective=${encodeURIComponent(entry.objective)}`}
-          className="font-medium text-accent transition-colors duration-150 ease-standard hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+          className="font-medium text-primary transition-colors duration-150 ease-standard hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           {entry.displayName}
         </Link>
@@ -41,13 +41,13 @@ const RankingRow = memo(function RankingRow({ entry }: RankingRowProps) {
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="size-2 shrink-0 rounded-pill"
+            className="size-1.5 shrink-0 rounded-none"
             style={{ backgroundColor: `var(${category.varName})` }}
           />
           {category.label}
         </span>
       </TableCell>
-      <TableCell className="text-right text-secondary tabular-nums">
+      <TableCell className="text-right font-mono text-sm font-semibold text-primary tabular-nums">
         {formatScore(entry.score)}
       </TableCell>
       <TableCell>
@@ -83,19 +83,19 @@ export function RankingList({ entries, className }: RankingListProps) {
 
   return (
     <div className={className}>
-      <div className="overflow-hidden rounded-card border border-subtle bg-surface-raised shadow-card">
+      <div className="overflow-hidden rounded-card border border-subtle bg-surface-raised">
         <div className="overflow-x-auto">
           <Table>
             <caption className="sr-only">Board rankings</caption>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead className="sticky top-0 z-10 bg-surface-raised">Rank</TableHead>
-                <TableHead className="sticky top-0 z-10 bg-surface-raised">Objective</TableHead>
-                <TableHead className="sticky top-0 z-10 bg-surface-raised">Category</TableHead>
-                <TableHead className="sticky top-0 z-10 bg-surface-raised text-right">
+                <TableHead className="sticky top-0 z-10 bg-surface-subtle">Rank</TableHead>
+                <TableHead className="sticky top-0 z-10 bg-surface-subtle">Objective</TableHead>
+                <TableHead className="sticky top-0 z-10 bg-surface-subtle">Category</TableHead>
+                <TableHead className="sticky top-0 z-10 bg-surface-subtle text-right">
                   Score
                 </TableHead>
-                <TableHead className="sticky top-0 z-10 bg-surface-raised">Weighted</TableHead>
+                <TableHead className="sticky top-0 z-10 bg-surface-subtle">Weighted</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

@@ -11,7 +11,7 @@ export interface CategoryFilterProps {
 }
 
 const chipBase =
-  "inline-flex items-center gap-1.5 rounded-pill border px-3 py-1.5 text-xs font-medium transition-colors duration-150 ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "inline-flex items-center gap-1.5 rounded-none border px-2.5 py-1.5 font-mono text-label font-medium tracking-[0.08em] uppercase transition-colors duration-150 ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export function CategoryFilter({
   categories,
@@ -27,7 +27,7 @@ export function CategoryFilter({
     <div
       role="group"
       aria-label="Filter by category"
-      className={cn("flex flex-wrap items-center gap-2", className)}
+      className={cn("flex flex-wrap items-center gap-1.5", className)}
     >
       <button
         type="button"
@@ -36,8 +36,8 @@ export function CategoryFilter({
         className={cn(
           chipBase,
           activeValue === null
-            ? "border-accent-border bg-accent-surface text-accent"
-            : "border-subtle bg-surface-raised text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary",
+            ? "border-accent bg-accent-surface text-accent"
+            : "border-subtle bg-surface-subtle text-secondary hover:border-strong hover:text-primary",
         )}
       >
         All
@@ -61,13 +61,13 @@ export function CategoryFilter({
             className={cn(
               chipBase,
               active
-                ? "border-accent-border bg-accent-surface text-accent"
-                : "border-subtle bg-surface-raised text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary",
+                ? "border-accent bg-accent-surface text-accent"
+                : "border-subtle bg-surface-subtle text-secondary hover:border-strong hover:text-primary",
             )}
           >
             <span
               aria-hidden="true"
-              className="size-2 rounded-pill"
+              className="size-1.5 rounded-none"
               style={{ backgroundColor: `var(${token.varName})` }}
             />
             {category}

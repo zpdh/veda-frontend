@@ -28,7 +28,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
       id="mobile-nav"
       className="border-t border-subtle bg-surface-overlay px-4 py-3 md:hidden"
     >
-      <nav aria-label="Mobile" className="flex flex-col gap-1">
+      <nav aria-label="Mobile" className="flex flex-col">
         {NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}
@@ -39,11 +39,11 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             onFocus={() => prefetchRoute(item.to)}
             className={({ isActive }) =>
               cn(
-                "rounded-control px-3 py-2.5 text-sm font-medium transition-colors duration-150 ease-standard",
+                "border-l-2 py-2.5 pl-3 font-mono text-label font-medium tracking-[0.14em] uppercase transition-colors duration-150 ease-standard",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
                 isActive
-                  ? "bg-accent-surface text-accent"
-                  : "text-secondary hover:bg-surface-hover hover:text-primary",
+                  ? "border-accent text-accent"
+                  : "border-transparent text-secondary hover:text-primary",
               )
             }
           >

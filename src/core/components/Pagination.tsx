@@ -32,19 +32,16 @@ export function Pagination({
     <nav
       aria-label="Pagination"
       className={cn(
-        "flex flex-col gap-3 border-t border-subtle px-4 py-3 sm:flex-row sm:items-center sm:justify-between",
+        "flex flex-col gap-2 border-t border-subtle px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between",
         className,
       )}
     >
-      <p className="text-xs text-muted" aria-live="polite">
+      <p className="mono-label text-muted" aria-live="polite">
         Showing{" "}
-        <span className="font-medium text-secondary tabular-nums">
+        <span className="text-secondary tabular-nums">
           {formatNumber(firstItem)}–{formatNumber(lastItem)}
         </span>{" "}
-        of{" "}
-        <span className="font-medium text-secondary tabular-nums">
-          {formatNumber(total)}
-        </span>
+        of <span className="text-secondary tabular-nums">{formatNumber(total)}</span>
         {isFetching ? <span className="ml-2 text-muted">Updating…</span> : null}
       </p>
 
@@ -56,7 +53,7 @@ export function Pagination({
           disabled={safePage <= 1}
           aria-label="Previous page"
         >
-          <ChevronLeftIcon className="size-4" />
+          <ChevronLeftIcon className="size-3.5" />
           <span className="hidden sm:inline">Previous</span>
         </Button>
 
@@ -69,11 +66,11 @@ export function Pagination({
               aria-label={`Page ${item}`}
               aria-current={item === safePage ? "page" : undefined}
               className={cn(
-                "h-8 min-w-8 rounded-control border px-2 text-xs font-medium tabular-nums transition-colors duration-150 ease-standard",
+                "h-7 min-w-7 rounded-control border px-1.5 font-mono text-label font-medium tabular-nums transition-colors duration-150 ease-standard",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
                 item === safePage
                   ? "border-accent-border bg-accent-surface text-accent"
-                  : "border-transparent text-secondary hover:bg-surface-hover hover:text-primary",
+                  : "border-transparent text-secondary hover:border-subtle hover:bg-surface-hover hover:text-primary",
               )}
             >
               {item}
@@ -97,7 +94,7 @@ export function Pagination({
           aria-label="Next page"
         >
           <span className="hidden sm:inline">Next</span>
-          <ChevronRightIcon className="size-4" />
+          <ChevronRightIcon className="size-3.5" />
         </Button>
       </div>
     </nav>

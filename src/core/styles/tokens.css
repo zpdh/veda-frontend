@@ -1,54 +1,56 @@
 /*
  * Veda design tokens — the ONLY file allowed to contain raw color literals.
  *
+ * Visual language: Veda heritage (near-black, gold, hairline borders) with
+ * statlocker-style density and sharp corners.
+ *
  * Layer 1: primitives (role-free scales).
  * Layer 2: semantic tokens consumed by Tailwind via `@theme inline` in tailwind.css.
  */
 :root {
   color-scheme: dark;
 
-  /* Neutral primitives */
+  /* Typography */
+  --type-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", "SF Mono", Menlo, Consolas,
+    monospace;
+
+  /* Neutral primitives — near-black scale anchored on the original Veda palette */
   --neutral-0: #ffffff;
-  --neutral-50: #f7f8fa;
-  --neutral-100: #eceff3;
-  --neutral-200: #d6dbe2;
-  --neutral-300: #b4bcc7;
-  --neutral-400: #8b94a1;
-  --neutral-500: #5b636e;
-  --neutral-600: #3a4048;
-  --neutral-700: #2b3036;
-  --neutral-750: #23272c;
-  --neutral-800: #1c1f23;
-  --neutral-850: #16181b;
-  --neutral-900: #111214;
-  --neutral-950: #0b0c0e;
+  --neutral-50: #f5f5f0;
+  --neutral-100: #e6e6df;
+  --neutral-200: #c9c9c1;
+  --neutral-300: #b0b0a8;
+  --neutral-400: #8a8a82;
+  --neutral-500: #5c5c56;
+  --neutral-600: #3d3d38;
+  --neutral-700: #262624;
+  --neutral-750: #1e1e1c;
+  --neutral-800: #1a1a19;
+  --neutral-825: #161615;
+  --neutral-850: #141413;
+  --neutral-900: #0f0f0f;
+  --neutral-950: #0a0a0a;
 
-  /* Accent primitives */
-  --accent-100: #e0e5ff;
-  --accent-300: #b4bfff;
-  --accent-400: #8b9cff;
-  --accent-500: #6f82f5;
-  --accent-600: #5667d6;
-  --accent-800: #2b3466;
-  --accent-900: #1a1f3d;
-  --accent-950: #0a0f24;
-
-  /* Rank primitives (gold / silver / bronze) */
-  --gold-300: #f8d995;
-  --gold-400: #f5c66b;
-  --gold-500: #d9a548;
+  /* Accent primitives — Veda gold */
+  --gold-100: #fff1d6;
+  --gold-300: #ffd88f;
+  --gold-400: #fac775;
+  --gold-500: #e0a84e;
   --gold-700: #6b5322;
-  --gold-900: #2a2213;
-  --silver-300: #e2e7ee;
-  --silver-400: #cbd2dc;
-  --silver-500: #9aa4b2;
-  --silver-700: #4a525e;
-  --silver-900: #1e2228;
-  --bronze-300: #f0bea0;
-  --bronze-400: #e09a6a;
-  --bronze-500: #b9774c;
-  --bronze-700: #5f3d28;
-  --bronze-900: #261a12;
+  --gold-900: #2a2113;
+  --ink-on-gold: #1a1408;
+
+  /* Rank primitives (gold / silver / bronze — original Veda metals) */
+  --silver-300: #e4e2da;
+  --silver-400: #d3d1c7;
+  --silver-500: #9a9890;
+  --silver-700: #4a4944;
+  --silver-900: #1c1c1a;
+  --bronze-300: #f7c0a8;
+  --bronze-400: #f0997b;
+  --bronze-500: #c46f52;
+  --bronze-700: #6b3d28;
+  --bronze-900: #261811;
 
   /* Status primitives */
   --danger-300: #fca5a5;
@@ -56,9 +58,9 @@
   --danger-500: #dc4c4c;
   --danger-700: #5c1f1f;
   --danger-900: #2a1212;
-  --success-400: #4ade80;
+  --success-400: #6ee7a0;
 
-  /* Category hue primitives */
+  /* Category hue primitives (data markers only) */
   --hue-arena: #f472b6;
   --hue-boss: #fb7185;
   --hue-challenge: #fbbf24;
@@ -75,31 +77,31 @@
 
   /* Semantic surfaces */
   --surface-base: var(--neutral-950);
-  --surface-raised: var(--neutral-900);
-  --surface-overlay: var(--neutral-850);
-  --surface-subtle: var(--neutral-850);
-  --surface-hover: var(--neutral-800);
-  --surface-glass: rgba(17, 18, 20, 0.72);
-  --overlay-scrim: rgba(11, 12, 14, 0.88);
-  --overlay-scrim-soft: rgba(11, 12, 14, 0.55);
-  --overlay-clear: rgba(11, 12, 14, 0);
+  --surface-raised: var(--neutral-850);
+  --surface-overlay: var(--neutral-800);
+  --surface-subtle: var(--neutral-825);
+  --surface-hover: var(--neutral-750);
+  --surface-glass: rgba(10, 10, 10, 0.86);
+  --overlay-scrim: rgba(10, 10, 10, 0.88);
+  --overlay-scrim-soft: rgba(10, 10, 10, 0.5);
+  --overlay-clear: rgba(10, 10, 10, 0);
 
   /* Semantic borders */
   --border-subtle: var(--neutral-700);
-  --border-strong: var(--neutral-500);
+  --border-strong: var(--neutral-600);
 
   /* Semantic text */
   --text-primary: var(--neutral-50);
   --text-secondary: var(--neutral-300);
   --text-muted: var(--neutral-400);
 
-  /* Semantic accent */
-  --accent: var(--accent-400);
-  --accent-hover: var(--accent-300);
-  --accent-foreground: var(--accent-950);
-  --accent-surface: var(--accent-900);
-  --accent-border: var(--accent-800);
-  --focus-ring: var(--accent-300);
+  /* Semantic accent — single signal color */
+  --accent: var(--gold-400);
+  --accent-hover: var(--gold-300);
+  --accent-foreground: var(--ink-on-gold);
+  --accent-surface: var(--gold-900);
+  --accent-border: var(--gold-700);
+  --focus-ring: var(--gold-300);
 
   /* Semantic rank */
   --rank-1: var(--gold-400);
@@ -133,17 +135,17 @@
   --category-zenith: var(--hue-zenith);
   --category-neutral: var(--hue-neutral);
 
-  /* Elevation */
-  --shadow-color: rgba(0, 0, 0, 0.5);
-  --shadow-color-soft: rgba(0, 0, 0, 0.28);
-  --elevation-card: 0 1px 2px var(--shadow-color-soft), 0 10px 28px -14px var(--shadow-color);
-  --elevation-overlay: 0 18px 48px -16px var(--shadow-color);
+  /* Elevation — flat, hairline-driven; only overlays cast a shadow */
+  --shadow-color: rgba(0, 0, 0, 0.65);
+  --shadow-color-soft: rgba(0, 0, 0, 0.3);
+  --elevation-card: none;
+  --elevation-overlay: 0 16px 40px var(--shadow-color);
 
-  /* Radius scale */
-  --corner-control: 0.5rem;
-  --corner-card: 0.875rem;
-  --corner-panel: 1.125rem;
-  --corner-pill: 9999px;
+  /* Radius scale — sharp and compact */
+  --corner-control: 2px;
+  --corner-card: 2px;
+  --corner-panel: 2px;
+  --corner-pill: 2px;
 
   /* Motion scale */
   --motion-duration-fast: 120ms;
@@ -155,5 +157,5 @@
   /* Spacing scale */
   --space-page: clamp(1rem, 4vw, 2.5rem);
   --space-section: clamp(1.5rem, 4vw, 2.75rem);
-  --header-height: 4rem;
+  --header-height: 3.5rem;
 }

@@ -27,18 +27,18 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center rounded-panel border border-danger-border bg-danger-surface px-6 py-10 text-center",
+        "flex flex-col items-center justify-center rounded-card border border-danger-border bg-danger-surface px-6 py-10 text-center",
         className,
       )}
     >
-      <span className="mb-3 flex size-11 items-center justify-center rounded-pill border border-danger-border bg-surface-raised text-danger">
+      <span className="mb-3 flex size-10 items-center justify-center rounded-none border border-danger-border bg-surface-raised text-danger">
         <AlertIcon className="size-5" />
       </span>
-      <h3 className="text-base font-semibold text-primary">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-secondary">{resolvedMessage}</p>
+      <h3 className="text-sm font-bold tracking-[0.08em] text-primary uppercase">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-secondary">{resolvedMessage}</p>
       {onRetry ? (
-        <Button variant="secondary" size="sm" className="mt-5" onClick={onRetry}>
-          <RefreshIcon className="size-4" />
+        <Button variant="secondary" size="sm" className="mt-4" onClick={onRetry}>
+          <RefreshIcon className="size-3.5" />
           {retryLabel}
         </Button>
       ) : null}

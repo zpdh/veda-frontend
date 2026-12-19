@@ -38,15 +38,15 @@ function parsePageParam(value: string | null): number {
 
 function TableSkeleton({ rows = 8 }: { rows?: number }) {
   return (
-    <div role="status" aria-label="Loading leaderboard" className="space-y-3 p-5">
-      <div className="flex items-center gap-4">
-        <Skeleton className="h-4 w-12" />
-        <Skeleton className="h-4 flex-1" />
-        <Skeleton className="h-4 w-20" />
+    <div role="status" aria-label="Loading leaderboard" className="p-3">
+      <div className="flex items-center gap-4 border-b border-subtle pb-2.5">
+        <Skeleton className="h-3 w-12" />
+        <Skeleton className="h-3 flex-1" />
+        <Skeleton className="h-3 w-16" />
       </div>
       {Array.from({ length: rows }, (_, index) => (
-        <div key={index} className="flex items-center gap-4">
-          <Skeleton className="h-5 w-12 rounded-pill" />
+        <div key={index} className="flex items-center gap-4 border-b border-subtle py-2.5 last:border-b-0">
+          <Skeleton className="h-4 w-10" />
           <Skeleton className="h-4 flex-1" />
           <Skeleton className="h-4 w-16" />
         </div>
@@ -163,29 +163,25 @@ export function LeaderboardsPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-6 animate-fade-in">
-      <header className="space-y-2">
-        <p className="text-xs font-medium tracking-wide text-accent uppercase">
+      <header className="flex flex-col gap-3 border-b border-subtle pb-5">
+        <p className="mono-label flex items-center gap-2.5 text-accent">
+          <span aria-hidden="true" className="inline-block h-px w-6 bg-accent" />
           Monumenta rankings
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
-          Leaderboards
-        </h1>
+        <h1 className="display-caps text-4xl text-primary sm:text-6xl">Leaderboards</h1>
         <p className="max-w-2xl text-sm text-secondary sm:text-base">
           Browse objective rankings by category or switch to the Global Veda
           weight board. Every view has a shareable URL.
         </p>
       </header>
 
-      <section
-        aria-label="Leaderboard controls"
-        className="flex flex-col gap-4"
-      >
+      <section aria-label="Leaderboard controls" className="flex flex-col gap-3">
         <LeaderboardPicker
           objectives={objectives}
           category={category}
           onSelect={handleObjectiveSelect}
           loading={objectivesQuery.isPending}
-          className="max-w-md"
+          className="max-w-sm"
         />
         <CategoryFilter
           categories={categories}
@@ -206,7 +202,7 @@ export function LeaderboardsPage() {
       </section>
 
       <Card>
-        <CardHeader className="flex flex-wrap items-start justify-between gap-3">
+        <CardHeader className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <CardTitle>{boardTitle}</CardTitle>
             <CardDescription>
@@ -223,7 +219,7 @@ export function LeaderboardsPage() {
             <Badge variant="neutral" className="gap-1.5">
               <span
                 aria-hidden="true"
-                className="size-2 rounded-pill"
+                className="size-1.5 rounded-none"
                 style={{ backgroundColor: `var(${categoryTokenValue.varName})` }}
               />
               {boardCategory}
@@ -235,7 +231,7 @@ export function LeaderboardsPage() {
           <div aria-busy={busy}>
             {isGlobal ? (
               weightQuery.isError ? (
-                <div className="p-5">
+                <div className="p-3">
                   <ErrorState
                     title="Could not load Global weight"
                     error={weightQuery.error}
@@ -247,7 +243,7 @@ export function LeaderboardsPage() {
               ) : weightQuery.isPending ? (
                 <TableSkeleton />
               ) : weightQuery.data.entries.length === 0 ? (
-                <div className="p-5">
+                <div className="p-3">
                   <EmptyState
                     title="No weight standings yet"
                     description="The Global weight board has no ranked players yet."
@@ -257,7 +253,7 @@ export function LeaderboardsPage() {
                 <WeightTable entries={weightQuery.data.entries} />
               )
             ) : scoresQuery.isError ? (
-              <div className="p-5">
+              <div className="p-3">
                 <ErrorState
                   title="Could not load leaderboard scores"
                   error={scoresQuery.error}
@@ -269,7 +265,7 @@ export function LeaderboardsPage() {
             ) : scoresQuery.isPending ? (
               <TableSkeleton />
             ) : scoresData && scoresData.scores.length === 0 ? (
-              <div className="p-5">
+              <div className="p-3">
                 <EmptyState
                   title="No scores yet"
                   description="This leaderboard has no ranked players yet."

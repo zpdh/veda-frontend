@@ -3,9 +3,9 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "border border-transparent bg-accent text-accent-foreground hover:bg-accent-hover",
+    "border border-accent bg-accent text-accent-foreground hover:border-accent-hover hover:bg-accent-hover",
   secondary:
-    "border border-subtle bg-surface-raised text-primary hover:border-strong hover:bg-surface-hover",
+    "border border-strong bg-transparent text-primary hover:border-accent hover:text-accent",
   ghost:
     "border border-transparent bg-transparent text-secondary hover:bg-surface-hover hover:text-primary",
   danger:
@@ -13,9 +13,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-8 gap-1.5 px-3 text-xs",
-  md: "h-10 gap-2 px-4 text-sm",
-  lg: "h-11 gap-2 px-5 text-sm",
+  sm: "h-7 gap-1 px-2.5",
+  md: "h-9 gap-1.5 px-3.5",
+  lg: "h-10 gap-2 px-5",
 };
 
 export function buttonClassName(
@@ -24,7 +24,7 @@ export function buttonClassName(
   className?: string,
 ): string {
   const classes = [
-    "inline-flex items-center justify-center rounded-control font-medium whitespace-nowrap transition-colors duration-150 ease-standard",
+    "inline-flex items-center justify-center rounded-control font-mono text-label font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-colors duration-150 ease-standard",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
     "disabled:cursor-not-allowed disabled:opacity-50",
     variantClasses[variant],

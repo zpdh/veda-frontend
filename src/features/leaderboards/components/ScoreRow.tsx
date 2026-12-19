@@ -15,13 +15,13 @@ export const ScoreRow = memo(function ScoreRow({ entry }: ScoreRowProps) {
   const badgeVariant = rankBadgeVariant(entry.rank);
   return (
     <TableRow className={cn("content-auto", rankRowClassName(entry.rank))}>
-      <TableCell className="w-20">
+      <TableCell className="w-16">
         {badgeVariant ? (
           <Badge variant={badgeVariant} className="tabular-nums">
             {formatRank(entry.rank)}
           </Badge>
         ) : (
-          <span className="text-sm tabular-nums text-muted">
+          <span className="font-mono text-xs tabular-nums text-muted">
             {formatRank(entry.rank)}
           </span>
         )}
@@ -34,7 +34,7 @@ export const ScoreRow = memo(function ScoreRow({ entry }: ScoreRowProps) {
           {entry.name}
         </Link>
       </TableCell>
-      <TableCell className="text-right font-medium tabular-nums text-primary">
+      <TableCell className="text-right font-mono text-sm font-semibold tabular-nums text-primary">
         {formatNumber(entry.score)}
       </TableCell>
     </TableRow>

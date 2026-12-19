@@ -8,11 +8,11 @@ import { MobileNav } from "./MobileNav";
 
 function desktopNavClass({ isActive }: { isActive: boolean }): string {
   return cn(
-    "rounded-control px-3 py-2 text-sm font-medium transition-colors duration-150 ease-standard",
+    "relative flex h-14 items-center px-3.5 font-mono text-label font-medium tracking-[0.14em] uppercase transition-colors duration-150 ease-standard",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
     isActive
-      ? "bg-accent-surface text-accent"
-      : "text-secondary hover:bg-surface-hover hover:text-primary",
+      ? "text-accent after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-accent"
+      : "text-secondary hover:text-primary",
   );
 }
 
@@ -30,21 +30,21 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-subtle bg-surface-glass backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           to="/"
           className="group inline-flex items-center gap-2.5 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           aria-label={`${SITE_NAME} home`}
         >
-          <span className="flex size-8 items-center justify-center rounded-control border border-accent-border bg-accent-surface text-sm font-semibold text-accent transition-colors duration-150 ease-standard group-hover:border-accent">
+          <span className="flex size-7 items-center justify-center rounded-none bg-accent font-mono text-xs font-bold text-accent-foreground transition-colors duration-150 ease-standard group-hover:bg-accent-hover">
             V
           </span>
-          <span className="text-lg font-semibold tracking-tight text-primary">
+          <span className="text-base font-extrabold tracking-[0.2em] text-primary uppercase">
             {SITE_NAME}
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden h-14 items-center md:flex">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -61,13 +61,13 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-control border border-subtle bg-surface-raised text-secondary transition-colors duration-150 ease-standard hover:border-strong hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:hidden"
+          className="inline-flex size-9 items-center justify-center rounded-control border border-strong text-secondary transition-colors duration-150 ease-standard hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:hidden"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           onClick={() => setMobileOpen((current) => !current)}
         >
-          {mobileOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
+          {mobileOpen ? <CloseIcon className="size-4" /> : <MenuIcon className="size-4" />}
         </button>
       </div>
 

@@ -140,10 +140,7 @@ export function Combobox({
       <label
         id={labelId}
         htmlFor={inputId}
-        className={cn(
-          "mb-1.5 block text-xs font-medium tracking-wide text-secondary uppercase",
-          hideLabel && "sr-only",
-        )}
+        className={cn("mono-label mb-1.5 block text-secondary", hideLabel && "sr-only")}
       >
         {label}
       </label>
@@ -176,8 +173,8 @@ export function Combobox({
           onBlur={() => close()}
           onKeyDown={handleKeyDown}
           className={cn(
-            "h-11 w-full rounded-control border border-subtle bg-surface-raised pr-10 text-sm text-primary placeholder:text-muted transition-colors duration-150 ease-standard hover:border-strong focus:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-            showSearchIcon ? "pl-10" : "pl-3",
+            "h-9 w-full rounded-control border border-strong bg-surface-subtle pr-9 text-sm text-primary placeholder:text-muted transition-colors duration-150 ease-standard hover:border-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+            showSearchIcon ? "pl-9" : "pl-3",
             inputClassName,
           )}
         />
@@ -187,7 +184,7 @@ export function Combobox({
           aria-label={expanded ? "Hide suggestions" : "Show suggestions"}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => setOpen((current) => !current)}
-          className="absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-control text-muted hover:bg-surface-hover hover:text-primary"
+          className="absolute top-1/2 right-1.5 flex size-6 -translate-y-1/2 items-center justify-center rounded-control text-muted hover:bg-surface-hover hover:text-primary"
         >
           <ChevronDownIcon
             className={cn(
@@ -208,7 +205,7 @@ export function Combobox({
           id={listboxId}
           role="listbox"
           aria-labelledby={labelId}
-          className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-card border border-subtle bg-surface-overlay p-1 shadow-overlay"
+          className="absolute z-30 mt-1 max-h-72 w-full overflow-y-auto rounded-card border border-strong bg-surface-overlay p-1 shadow-overlay"
         >
           {loading && options.length === 0 ? (
             <li role="presentation" className="px-3 py-2 text-sm text-muted">
@@ -230,7 +227,7 @@ export function Combobox({
               onMouseEnter={() => setActiveIndex(index)}
               onClick={() => selectOption(option)}
               className={cn(
-                "flex cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2 text-sm",
+                "flex cursor-pointer flex-col gap-0.5 rounded-none px-2.5 py-1.5 text-sm",
                 index === activeIndex
                   ? "bg-accent-surface text-accent"
                   : "text-primary hover:bg-surface-hover",
@@ -238,7 +235,9 @@ export function Combobox({
             >
               <span className="font-medium">{option.label}</span>
               {option.description ? (
-                <span className="text-xs text-muted">{option.description}</span>
+                <span className="font-mono text-2xs tracking-wide text-muted">
+                  {option.description}
+                </span>
               ) : null}
             </li>
           ))}

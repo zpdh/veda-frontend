@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { buttonClassName } from "../../../core/lib/buttonStyles";
-import { Card, CardContent } from "../../../core/components/Card";
 import { ArrowRightIcon, CrownIcon, MedalIcon, UserIcon } from "../../../core/components/icons";
 import { SITE_TAGLINE } from "../../../core/lib/constants";
 import { usePrefetchRoute } from "../../../core/hooks/usePrefetchRoute";
@@ -36,18 +35,19 @@ export function HomePage() {
   const prefetchRoute = usePrefetchRoute();
 
   return (
-    <div className="flex flex-1 flex-col gap-16 animate-fade-in sm:gap-20">
-      <section className="flex flex-col items-center pt-8 pb-2 text-center sm:pt-16">
-        <p className="mb-4 inline-flex items-center gap-2 rounded-pill border border-accent-border bg-accent-surface px-3 py-1 text-xs font-medium tracking-wide text-accent uppercase">
-          Monumenta data tracker
-        </p>
-        <h1 className="text-5xl font-semibold tracking-tight text-primary sm:text-7xl">
-          Veda
-        </h1>
-        <p className="mt-4 max-w-2xl text-base text-secondary sm:text-lg">
-          {SITE_TAGLINE}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+    <div className="flex flex-1 flex-col animate-fade-in">
+      <section className="flex flex-col gap-6 pt-6 pb-16 sm:pt-14 sm:pb-24">
+        <div className="flex flex-col gap-4">
+          <p className="mono-label flex items-center gap-2.5 text-accent">
+            <span aria-hidden="true" className="inline-block h-px w-6 bg-accent" />
+            Monumenta data tracker
+          </p>
+          <h1 className="display-caps text-6xl text-primary sm:text-8xl">Veda</h1>
+          <p className="max-w-2xl text-base text-secondary sm:text-lg">
+            {SITE_TAGLINE}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/leaderboards"
             className={buttonClassName("primary", "lg")}
@@ -55,7 +55,7 @@ export function HomePage() {
             onFocus={() => prefetchRoute("/leaderboards")}
           >
             Explore leaderboards
-            <ArrowRightIcon className="size-4" />
+            <ArrowRightIcon className="size-3.5" />
           </Link>
           <Link
             to="/players"
@@ -69,43 +69,42 @@ export function HomePage() {
       </section>
 
       <section aria-labelledby="home-features-heading" className="pb-6">
-        <div className="mb-5 flex flex-col gap-1 text-center sm:text-left">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-subtle pb-3">
           <h2
             id="home-features-heading"
-            className="text-xl font-semibold tracking-tight text-primary"
+            className="text-xl font-extrabold tracking-[0.02em] text-primary uppercase"
           >
             Everything in one place
           </h2>
-          <p className="text-sm text-muted">
-            Fast, shareable views backed by the Monumenta API and Veda snapshots.
-          </p>
+          <p className="mono-label text-muted">Monumenta API + Veda snapshots</p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {FEATURES.map((feature) => {
+        <div className="grid divide-y divide-subtle rounded-card border border-subtle bg-surface-raised md:grid-cols-3 md:divide-x md:divide-y-0">
+          {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <Card key={feature.title} className="flex flex-col">
-                <CardContent className="flex flex-1 flex-col p-5">
-                  <span className="mb-4 flex size-10 items-center justify-center rounded-control border border-accent-border bg-accent-surface text-accent">
-                    <Icon className="size-5" />
+              <div key={feature.title} className="flex flex-col gap-3 p-5">
+                <div className="flex items-center justify-between">
+                  <span className="mono-label text-muted">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="text-base font-semibold text-primary">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-secondary">
-                    {feature.description}
-                  </p>
-                  <Link
-                    to={feature.to}
-                    onMouseEnter={() => prefetchRoute(feature.to)}
-                    onFocus={() => prefetchRoute(feature.to)}
-                    className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-control text-sm font-medium text-accent transition-colors duration-150 ease-standard hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                  >
-                    {feature.linkLabel}
-                    <ArrowRightIcon className="size-4" />
-                  </Link>
-                </CardContent>
-              </Card>
+                  <Icon className="size-4 text-accent" />
+                </div>
+                <h3 className="text-sm font-bold tracking-[0.08em] text-primary uppercase">
+                  {feature.title}
+                </h3>
+                <p className="flex-1 text-sm leading-relaxed text-secondary">
+                  {feature.description}
+                </p>
+                <Link
+                  to={feature.to}
+                  onMouseEnter={() => prefetchRoute(feature.to)}
+                  onFocus={() => prefetchRoute(feature.to)}
+                  className="mono-label inline-flex w-fit items-center gap-1.5 rounded-control text-accent transition-colors duration-150 ease-standard hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                >
+                  {feature.linkLabel}
+                  <ArrowRightIcon className="size-3.5" />
+                </Link>
+              </div>
             );
           })}
         </div>

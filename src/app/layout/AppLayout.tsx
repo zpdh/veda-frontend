@@ -13,7 +13,7 @@ export function AppLayout() {
 
       <a
         href="#main-content"
-        className="sr-only rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+        className="sr-only rounded-control bg-accent px-4 py-2 font-mono text-label font-semibold tracking-[0.12em] text-accent-foreground uppercase focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
       >
         Skip to content
       </a>
@@ -22,7 +22,7 @@ export function AppLayout() {
         <Header />
         <main
           id="main-content"
-          className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 lg:py-10"
+          className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-8 pb-12 sm:px-6 lg:pt-10"
         >
           <Outlet />
         </main>
