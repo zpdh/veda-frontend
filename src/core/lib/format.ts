@@ -2,10 +2,6 @@ const integerFormatter = new Intl.NumberFormat("en-US");
 const decimalFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
-const compactFormatter = new Intl.NumberFormat("en-US", {
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
 
 export function formatNumber(value: number): string {
   return integerFormatter.format(value);
@@ -13,10 +9,6 @@ export function formatNumber(value: number): string {
 
 export function formatDecimal(value: number): string {
   return decimalFormatter.format(value);
-}
-
-export function formatCompact(value: number): string {
-  return compactFormatter.format(value);
 }
 
 export function formatRank(rank: number): string {

@@ -41,43 +41,10 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
-export function ChevronDownIcon(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-export function ChevronLeftIcon(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <path d="m15 18-6-6 6-6" />
-    </svg>
-  );
-}
-
-export function ChevronRightIcon(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
-
 export function ArrowRightIcon(props: IconProps) {
   return (
     <svg {...baseProps(props)}>
       <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-export function TrophyIcon(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
-      <path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4" />
     </svg>
   );
 }
@@ -87,15 +54,6 @@ export function CrownIcon(props: IconProps) {
     <svg {...baseProps(props)}>
       <path d="m4 8 4 3 4-6 4 6 4-3-2 10H6L4 8Z" />
       <path d="M6 18h12" />
-    </svg>
-  );
-}
-
-export function MedalIcon(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <circle cx="12" cy="14" r="5" />
-      <path d="m9 3 3 5 3-5M9 3h6" />
     </svg>
   );
 }
