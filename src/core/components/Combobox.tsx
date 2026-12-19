@@ -211,10 +211,14 @@ export function Combobox({
           className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-card border border-subtle bg-surface-overlay p-1 shadow-overlay"
         >
           {loading && options.length === 0 ? (
-            <li className="px-3 py-2 text-sm text-muted">Searching…</li>
+            <li role="presentation" className="px-3 py-2 text-sm text-muted">
+              Searching…
+            </li>
           ) : null}
           {!loading && options.length === 0 ? (
-            <li className="px-3 py-2 text-sm text-muted">{emptyMessage}</li>
+            <li role="presentation" className="px-3 py-2 text-sm text-muted">
+              {emptyMessage}
+            </li>
           ) : null}
           {options.map((option, index) => (
             <li
