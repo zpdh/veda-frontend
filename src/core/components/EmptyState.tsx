@@ -4,6 +4,7 @@ import { InboxIcon } from "./icons";
 
 export interface EmptyStateProps {
   title: string;
+  titleAs?: "h1" | "h2" | "h3";
   description?: string;
   icon?: ReactNode;
   action?: ReactNode;
@@ -12,11 +13,13 @@ export interface EmptyStateProps {
 
 export function EmptyState({
   title,
+  titleAs = "h2",
   description,
   icon,
   action,
   className,
 }: EmptyStateProps) {
+  const Title = titleAs;
   return (
     <div
       role="status"
@@ -28,9 +31,9 @@ export function EmptyState({
       <span className="mb-3 flex size-10 items-center justify-center rounded-none border border-subtle bg-surface-subtle text-muted">
         {icon ?? <InboxIcon className="size-5" />}
       </span>
-      <h3 className="text-sm font-bold tracking-[0.08em] text-primary uppercase">
+      <Title className="text-sm font-bold tracking-[0.08em] text-primary uppercase">
         {title}
-      </h3>
+      </Title>
       {description ? (
         <p className="mt-1.5 max-w-md text-sm text-muted">{description}</p>
       ) : null}

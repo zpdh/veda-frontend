@@ -51,12 +51,19 @@ const playerProfile = {
 export const handlers = [
   http.get("*/api/v1/leaderboards", () => HttpResponse.json({ objectives })),
 
-  http.get("*/api/v1/leaderboards/weight", () =>
-    HttpResponse.json({
+  http.get("*/api/v1/leaderboards/weight", ({ request }) => {
+    const url = new URL(request.url);
+    const page = Number(url.searchParams.get("page") ?? "1");
+    const limit = Number(url.searchParams.get("limit") ?? "20");
+    const start = (page - 1) * limit;
+    return HttpResponse.json({
       generatedAt: "2026-12-18T12:00:00Z",
-      entries: weightEntries,
-    }),
-  ),
+      page,
+      limit,
+      total: weightEntries.length,
+      entries: weightEntries.slice(start, start + limit),
+    });
+  }),
 
   http.get("*/api/v1/leaderboards/:objective", ({ params, request }) => {
     const objective = String(params.objective);

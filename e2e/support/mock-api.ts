@@ -12,11 +12,11 @@ const objectives = [
   { objective: "Hexfall", displayName: "Hexfall", category: "Puzzle", weighted: false },
 ];
 
-const weightEntries = [
-  { rank: 1, player: "Player1", weight: 5000 },
-  { rank: 2, player: "Player2", weight: 4886.5 },
-  { rank: 3, player: "Player3", weight: 4773 },
-];
+const weightEntries = Array.from({ length: 30 }, (_, index) => ({
+  rank: index + 1,
+  player: `Player${index + 1}`,
+  weight: Math.round((5000 - index * 113.5) * 100) / 100,
+}));
 
 const players = ["wucatgoty", "Player1", "Player 1", "Alice"];
 
@@ -118,12 +118,18 @@ export async function mockVedaApi(page: Page, options: MockApiOptions = {}) {
           }),
         });
       }
+      const pageNumber = Number(url.searchParams.get("page") ?? "1");
+      const limit = Number(url.searchParams.get("limit") ?? "20");
+      const start = (pageNumber - 1) * limit;
       return route.fulfill({
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({
           generatedAt: "2026-12-18T12:00:00Z",
-          entries: weightEntries,
+          page: pageNumber,
+          limit,
+          total: weightEntries.length,
+          entries: weightEntries.slice(start, start + limit),
         }),
       });
     }
@@ -175,13 +181,25 @@ export async function mockVedaApi(page: Page, options: MockApiOptions = {}) {
     const achievementsMatch = path.match(/^\/api\/v1\/players\/([^/]+)\/achievements$/);
     if (achievementsMatch) {
       const player = decodeURIComponent(achievementsMatch[1]);
-      if (player.toLowerCase() !== "wucatgoty") {
+      if (player.toLowerCase() === "nobody") {
         return notFound(route, "ERR_PLAYER_NOT_FOUND", `Player not found: ${player}`);
       }
       return route.fulfill({
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({ player, completed: 924, total: 1378 }),
+      });
+    }
+
+    const headMatch = path.match(/^\/api\/v1\/players\/([^/]+)\/head$/);
+    if (headMatch) {
+      return route.fulfill({
+        status: 200,
+        contentType: "image/png",
+        body: Buffer.from(
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "base64",
+        ),
       });
     }
 

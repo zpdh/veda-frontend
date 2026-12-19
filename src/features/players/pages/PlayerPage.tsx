@@ -2,10 +2,10 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { EmptyState } from "../../../core/components/EmptyState";
 import { ErrorState } from "../../../core/components/ErrorState";
-import { Skeleton } from "../../../core/components/Skeleton";
+import { PlayerPageSkeleton } from "../../../core/components/PageSkeleton";
 import { UserIcon } from "../../../core/components/icons";
 import { isApiError } from "../../../core/api/errors";
-import { usePlayerProfile } from "../api/queries";
+import { useAchievements, usePlayerProfile } from "../api/queries";
 import { AchievementProgress } from "../components/AchievementProgress";
 import { PlayerHeader } from "../components/PlayerHeader";
 import { PlayerSearch } from "../components/PlayerSearch";
@@ -17,75 +17,63 @@ function isPlayerNotFound(error: unknown): boolean {
   return error.isNotFound || error.code === "ERR_PLAYER_NOT_FOUND";
 }
 
-function PlayerPageSkeleton() {
-  return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-label="Loading player profile"
-      className="flex flex-col gap-6"
-    >
-      <div className="flex items-center gap-4">
-        <Skeleton className="size-14 shrink-0 rounded-none" />
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-3 w-20" />
-          <Skeleton className="h-9 w-56 max-w-full" />
-        </div>
-      </div>
-      <div className="flex gap-2">
-        <Skeleton className="h-6 w-24 rounded-none" />
-        <Skeleton className="h-6 w-28 rounded-none" />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Skeleton className="h-20 w-full rounded-card" />
-        <Skeleton className="h-20 w-full rounded-card" />
-        <Skeleton className="h-20 w-full rounded-card" />
-      </div>
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Skeleton className="h-64 w-full rounded-card" />
-        <Skeleton className="h-40 w-full rounded-card" />
-      </div>
-    </div>
-  );
+function PlayerPageSearch() {
+  const [searchValue, setSearchValue] = useState("");
+  return <PlayerSearch value={searchValue} onValueChange={setSearchValue} />;
 }
 
 export function PlayerPage() {
   const { playerName = "" } = useParams<{ playerName: string }>();
-  const [searchValue, setSearchValue] = useState("");
-  const { data: profile, isPending, isError, error, refetch } =
-    usePlayerProfile(playerName);
+  const profileQuery = usePlayerProfile(playerName);
+  const achievementsQuery = useAchievements(playerName);
+
+  const showSkeleton =
+    profileQuery.isPending ||
+    (profileQuery.isSuccess && achievementsQuery.isPending);
+  const profileError = profileQuery.isError ? profileQuery.error : null;
 
   return (
     <div className="flex flex-1 flex-col gap-6 animate-fade-in">
       <div className="max-w-xl">
-        <PlayerSearch value={searchValue} onValueChange={setSearchValue} />
+        <PlayerPageSearch key={playerName} />
       </div>
 
-      {isPending ? (
+      {showSkeleton ? (
         <PlayerPageSkeleton />
-      ) : isError ? (
-        isPlayerNotFound(error) ? (
+      ) : profileQuery.isError ? (
+        isPlayerNotFound(profileError) ? (
           <EmptyState
             title="Player not found"
+            titleAs="h1"
             description={`We could not find a player named "${playerName}". Check the spelling or search for another player.`}
             icon={<UserIcon className="size-5" />}
           />
         ) : (
           <ErrorState
             title="Unable to load player"
-            error={error}
+            error={profileError}
             onRetry={() => {
-              void refetch();
+              void profileQuery.refetch();
             }}
           />
         )
       ) : (
         <div className="flex flex-col gap-5">
-          <PlayerHeader profile={profile} />
-          <PlayerStats profile={profile} />
-          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
-            <RankingList entries={profile.entries} />
-            <AchievementProgress player={profile.player} />
+          <PlayerHeader profile={profileQuery.data} />
+          <PlayerStats profile={profileQuery.data} />
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+            <RankingList entries={profileQuery.data.entries} className="min-w-0" />
+            <AchievementProgress
+              player={profileQuery.data.player}
+              completed={achievementsQuery.data?.completed}
+              total={achievementsQuery.data?.total}
+              error={
+                achievementsQuery.isError ? achievementsQuery.error : undefined
+              }
+              onRetry={() => {
+                void achievementsQuery.refetch();
+              }}
+            />
           </div>
         </div>
       )}

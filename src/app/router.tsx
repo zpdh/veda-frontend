@@ -3,7 +3,7 @@ import {
   createBrowserRouter,
   type RouteObject,
 } from "react-router-dom";
-import { PageSkeleton } from "../core/components/PageSkeleton";
+import { PageSkeleton, PlayerPageSkeleton } from "../core/components/PageSkeleton";
 import { AppLayout } from "./layout/AppLayout";
 import { NotFoundPage } from "./NotFoundPage";
 import { RouteErrorPage } from "./RouteErrorPage";
@@ -32,8 +32,8 @@ const PlayerPage = lazy(() =>
   })),
 );
 
-function withSuspense(node: ReactNode) {
-  return <Suspense fallback={<PageSkeleton />}>{node}</Suspense>;
+function withSuspense(node: ReactNode, fallback: ReactNode = <PageSkeleton />) {
+  return <Suspense fallback={fallback}>{node}</Suspense>;
 }
 
 export const appRoutes: RouteObject[] = [
@@ -44,7 +44,10 @@ export const appRoutes: RouteObject[] = [
       { index: true, element: withSuspense(<HomePage />) },
       { path: "leaderboards", element: withSuspense(<LeaderboardsPage />) },
       { path: "players", element: withSuspense(<PlayersPage />) },
-      { path: "players/:playerName", element: withSuspense(<PlayerPage />) },
+      {
+        path: "players/:playerName",
+        element: withSuspense(<PlayerPage />, <PlayerPageSkeleton />),
+      },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

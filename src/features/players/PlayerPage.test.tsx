@@ -199,7 +199,28 @@ describe("PlayerPage", () => {
     expect(calls).toBe(2);
   });
 
-  it("shows an achievements error separately and retries it", async () => {
+  it("waits for achievements before rendering the page", async () => {
+    server.use(
+      http.get("*/api/v1/players/:player/achievements", async () => {
+        await delay(200);
+        return HttpResponse.json({ player: "wucatgoty", completed: 924, total: 1378 });
+      }),
+    );
+
+    renderPlayerPage();
+
+    expect(screen.getByRole("status", { name: "Loading player profile" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 1, name: "wucatgoty" }),
+    ).not.toBeInTheDocument();
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "wucatgoty" }, { timeout: 2000 }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/924/).length).toBeGreaterThan(0);
+  });
+
+  it("keeps the profile visible when achievements fail and retries achievements", async () => {
     let calls = 0;
     server.use(
       http.get("*/api/v1/players/:player/achievements", () => {
@@ -221,13 +242,41 @@ describe("PlayerPage", () => {
     const user = userEvent.setup();
     renderPlayerPage();
 
-    await screen.findByRole("heading", { level: 1, name: "wucatgoty" });
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "wucatgoty" }),
+    ).toBeInTheDocument();
     expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(calls).toBe(1);
 
     await user.click(screen.getByRole("button", { name: "Try again" }));
 
-    expect((await screen.findAllByText(/924/)).length).toBeGreaterThan(0);
+    expect(await screen.findByText("67.1%")).toBeInTheDocument();
+    expect(screen.getAllByText(/924/).length).toBeGreaterThan(0);
     expect(calls).toBe(2);
+  });
+
+  it("keeps the profile visible when achievements are missing upstream", async () => {
+    server.use(
+      http.get("*/api/v1/players/:player/achievements", () =>
+        HttpResponse.json(
+          {
+            errorCode: "ERR_PLAYER_NOT_FOUND",
+            message: "Player not found.",
+            details: { player: "wucatgoty" },
+          },
+          { status: 404 },
+        ),
+      ),
+    );
+
+    renderPlayerPage();
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "wucatgoty" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Player not found")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("No achievement data is available for this player."),
+    ).toBeInTheDocument();
   });
 });

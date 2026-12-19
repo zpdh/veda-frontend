@@ -7,6 +7,7 @@ export function NotFoundPage() {
     <div className="mx-auto flex w-full max-w-xl flex-col justify-center py-16">
       <EmptyState
         title="Page not found"
+        titleAs="h1"
         description="The page you were looking for does not exist or has moved."
         action={
           <Link to="/" className={buttonClassName("primary", "md")}>

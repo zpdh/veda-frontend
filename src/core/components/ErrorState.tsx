@@ -34,7 +34,7 @@ export function ErrorState({
       <span className="mb-3 flex size-10 items-center justify-center rounded-none border border-danger-border bg-surface-raised text-danger">
         <AlertIcon className="size-5" />
       </span>
-      <h3 className="text-sm font-bold tracking-[0.08em] text-primary uppercase">{title}</h3>
+      <h2 className="text-sm font-bold tracking-[0.08em] text-primary uppercase">{title}</h2>
       <p className="mt-1.5 max-w-md text-sm text-secondary">{resolvedMessage}</p>
       {onRetry ? (
         <Button variant="secondary" size="sm" className="mt-4" onClick={onRetry}>

@@ -1,5 +1,37 @@
 import { Skeleton } from "./Skeleton";
 
+export function PlayerPageSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label="Loading player profile"
+      className="flex flex-col gap-6"
+    >
+      <div className="flex items-center gap-4">
+        <Skeleton className="size-14 shrink-0 rounded-none" />
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-3 w-20" />
+          <Skeleton className="h-9 w-56 max-w-full" />
+        </div>
+      </div>
+      <div className="flex gap-2">
+        <Skeleton className="h-6 w-24 rounded-none" />
+        <Skeleton className="h-6 w-28 rounded-none" />
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Skeleton className="h-20 w-full rounded-card" />
+        <Skeleton className="h-20 w-full rounded-card" />
+        <Skeleton className="h-20 w-full rounded-card" />
+      </div>
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <Skeleton className="h-64 w-full rounded-card" />
+        <Skeleton className="h-40 w-full rounded-card" />
+      </div>
+    </div>
+  );
+}
+
 export function PageSkeleton() {
   return (
     <div

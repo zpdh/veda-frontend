@@ -1,42 +1,47 @@
+import { isApiError } from "../../../core/api/errors";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../core/components/Card";
 import { ErrorState } from "../../../core/components/ErrorState";
-import { Skeleton } from "../../../core/components/Skeleton";
 import { clampPercent, formatNumber, formatPercent } from "../../../core/lib/format";
-import { useAchievements } from "../api/queries";
 
 export interface AchievementProgressProps {
   player: string;
+  completed?: number;
+  total?: number;
+  error?: unknown;
+  onRetry?: () => void;
 }
 
-export function AchievementProgress({ player }: AchievementProgressProps) {
-  const { data, isPending, isError, error, refetch } = useAchievements(player);
-
+export function AchievementProgress({
+  player,
+  completed,
+  total,
+  error,
+  onRetry,
+}: AchievementProgressProps) {
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader>
         <CardTitle>Achievement progress</CardTitle>
       </CardHeader>
       <CardContent>
-        {isPending ? (
-          <div className="space-y-3" aria-hidden="true">
-            <Skeleton className="h-7 w-28" />
-            <Skeleton className="h-1.5 w-full" />
-            <Skeleton className="h-3 w-36" />
-          </div>
-        ) : isError ? (
-          <ErrorState
-            title="Achievements unavailable"
-            error={error}
-            onRetry={() => {
-              void refetch();
-            }}
-            className="py-6"
-          />
-        ) : (
+        {error !== undefined && error !== null ? (
+          isApiError(error) && (error.isNotFound || error.code === "ERR_PLAYER_NOT_FOUND") ? (
+            <p className="py-2 text-sm text-muted">
+              No achievement data is available for this player.
+            </p>
+          ) : (
+            <ErrorState
+              title="Achievements unavailable"
+              error={error}
+              onRetry={onRetry}
+              className="py-6"
+            />
+          )
+        ) : completed === undefined || total === undefined ? null : (
           <AchievementProgressContent
             player={player}
-            completed={data.completed}
-            total={data.total}
+            completed={completed}
+            total={total}
           />
         )}
       </CardContent>
