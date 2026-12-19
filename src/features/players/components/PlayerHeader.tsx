@@ -1,4 +1,5 @@
 import { CrownIcon } from "../../../core/components/icons";
+import { PlayerHead } from "../../../core/components/PlayerHead";
 import { formatRank } from "../../../core/lib/format";
 import type { PlayerProfile } from "../api/types";
 import { Badges } from "./Badges";
@@ -15,15 +16,10 @@ export function PlayerHeader({ profile }: PlayerHeaderProps) {
     <header className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 border-b border-subtle pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
-          <span
-            aria-hidden="true"
-            className="flex size-14 shrink-0 items-center justify-center rounded-none border border-accent-border bg-accent-surface font-mono text-xl font-bold text-accent uppercase"
-          >
-            {profile.player.slice(0, 1)}
-          </span>
+          <PlayerHead player={profile.player} size={56} />
           <div className="min-w-0">
             <p className="mono-label text-accent">Player</p>
-            <h1 className="mt-1 truncate text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">
+            <h1 className="mt-1 text-4xl leading-[1.1] font-extrabold tracking-tight break-words text-primary sm:text-5xl">
               {profile.player}
             </h1>
           </div>

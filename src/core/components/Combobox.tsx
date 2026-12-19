@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -7,12 +8,13 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "../lib/cn";
-import { ChevronDownIcon, SearchIcon } from "./icons";
+import { SearchIcon } from "./icons";
 
 export interface ComboboxOption {
   value: string;
   label: string;
   description?: ReactNode;
+  leading?: ReactNode;
 }
 
 export interface ComboboxProps {
@@ -27,6 +29,7 @@ export interface ComboboxProps {
   onSubmit?: (value: string) => void;
   loading?: boolean;
   emptyMessage?: string;
+  suppressEmptyPopup?: boolean;
   autoFocus?: boolean;
   className?: string;
   inputClassName?: string;
@@ -45,6 +48,7 @@ export function Combobox({
   onSubmit,
   loading = false,
   emptyMessage = "No matches found.",
+  suppressEmptyPopup = false,
   autoFocus = false,
   className,
   inputClassName,
@@ -60,8 +64,20 @@ export function Combobox({
   const listboxRef = useRef<HTMLUListElement>(null);
 
   const optionId = (index: number) => `${baseId}-option-${index}`;
-  const expanded = open && (options.length > 0 || loading || value.trim().length > 0);
+  const expanded =
+    open &&
+    (options.length > 0 ||
+      loading ||
+      (value.trim().length > 0 && !suppressEmptyPopup));
   const activeOption = activeIndex >= 0 ? options[activeIndex] : undefined;
+
+  useEffect(() => {
+    if (!expanded || activeIndex < 0) return;
+    const activeElement = document.getElementById(`${baseId}-option-${activeIndex}`);
+    if (activeElement && typeof activeElement.scrollIntoView === "function") {
+      activeElement.scrollIntoView({ block: "nearest" });
+    }
+  }, [activeIndex, baseId, expanded]);
 
   const statusMessage = useMemo(() => {
     if (loading) return "Loading suggestions";
@@ -173,30 +189,15 @@ export function Combobox({
           onBlur={() => close()}
           onKeyDown={handleKeyDown}
           className={cn(
-            "h-9 w-full rounded-control border border-strong bg-surface-subtle pr-9 text-sm text-primary placeholder:text-muted transition-colors duration-150 ease-standard hover:border-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+            "h-9 w-full rounded-control border border-strong bg-surface-subtle pr-3 text-sm text-primary placeholder:text-muted transition-colors duration-150 ease-standard hover:border-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
             showSearchIcon ? "pl-9" : "pl-3",
             inputClassName,
           )}
         />
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label={expanded ? "Hide suggestions" : "Show suggestions"}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => setOpen((current) => !current)}
-          className="absolute top-1/2 right-1.5 flex size-6 -translate-y-1/2 items-center justify-center rounded-control text-muted hover:bg-surface-hover hover:text-primary"
-        >
-          <ChevronDownIcon
-            className={cn(
-              "size-4 transition-transform duration-150 ease-standard",
-              expanded && "rotate-180",
-            )}
-          />
-        </button>
       </div>
 
       <span className="sr-only" role="status" aria-live="polite">
-        {expanded ? statusMessage : ""}
+        {open ? statusMessage : ""}
       </span>
 
       {expanded ? (
@@ -205,6 +206,7 @@ export function Combobox({
           id={listboxId}
           role="listbox"
           aria-labelledby={labelId}
+          onMouseDown={(event) => event.preventDefault()}
           className="absolute z-30 mt-1 max-h-72 w-full overflow-y-auto rounded-card border border-strong bg-surface-overlay p-1 shadow-overlay"
         >
           {loading && options.length === 0 ? (
@@ -227,18 +229,23 @@ export function Combobox({
               onMouseEnter={() => setActiveIndex(index)}
               onClick={() => selectOption(option)}
               className={cn(
-                "flex cursor-pointer flex-col gap-0.5 rounded-none px-2.5 py-1.5 text-sm",
+                "flex cursor-pointer items-center gap-2.5 rounded-none px-2.5 py-1.5 text-sm",
                 index === activeIndex
                   ? "bg-accent-surface text-accent"
                   : "text-primary hover:bg-surface-hover",
               )}
             >
-              <span className="font-medium">{option.label}</span>
-              {option.description ? (
-                <span className="font-mono text-2xs tracking-wide text-muted">
-                  {option.description}
-                </span>
+              {option.leading ? (
+                <span className="shrink-0">{option.leading}</span>
               ) : null}
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="truncate font-medium">{option.label}</span>
+                {option.description ? (
+                  <span className="truncate font-mono text-2xs tracking-wide text-muted">
+                    {option.description}
+                  </span>
+                ) : null}
+              </span>
             </li>
           ))}
         </ul>

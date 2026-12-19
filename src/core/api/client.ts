@@ -24,6 +24,10 @@ function getBaseUrl(): string {
   return "http://localhost";
 }
 
+export function apiUrl(path: string): string {
+  return `${getBaseUrl()}${path}`;
+}
+
 function isAbortError(error: unknown): boolean {
   return (
     (error instanceof DOMException && error.name === "AbortError") ||

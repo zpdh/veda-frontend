@@ -87,6 +87,19 @@ describe("PlayersPage", () => {
     expect(screen.getByTestId("location")).toHaveTextContent("/players?q=wuca");
   });
 
+  it("shows only the page empty state when no players match", async () => {
+    const user = userEvent.setup();
+    renderPlayersPage();
+
+    const input = screen.getByRole("combobox", { name: "Search players" });
+    await user.type(input, "zzz");
+
+    expect(
+      await screen.findByRole("heading", { name: "No players found" }, { timeout: 3000 }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+  });
+
   it("shows an error with retry when player search fails", async () => {
     let calls = 0;
     server.use(

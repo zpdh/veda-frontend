@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Combobox, type ComboboxOption } from "../../../core/components/Combobox";
+import { PlayerHead } from "../../../core/components/PlayerHead";
 import { useDebouncedValue } from "../../../core/hooks/useDebouncedValue";
 import { PLAYER_SEARCH_LIMIT } from "../../../core/lib/constants";
 import { usePlayerSearch } from "../api/queries";
@@ -12,6 +13,7 @@ export interface PlayerSearchProps {
   autoFocus?: boolean;
   size?: "sm" | "md" | "lg";
   variant?: "default" | "plain";
+  suppressEmptyPopup?: boolean;
   className?: string;
 }
 
@@ -20,6 +22,7 @@ export function PlayerSearch({
   onValueChange,
   placeholder = "Search by player name",
   autoFocus = false,
+  suppressEmptyPopup = false,
   className,
 }: PlayerSearchProps) {
   const navigate = useNavigate();
@@ -32,6 +35,7 @@ export function PlayerSearch({
       (data?.players ?? []).map((name) => ({
         value: name,
         label: name,
+        leading: <PlayerHead player={name} size={24} />,
       })),
     [data],
   );
@@ -53,6 +57,7 @@ export function PlayerSearch({
       onSubmit={navigateToPlayer}
       loading={query.length > 0 && isFetching}
       emptyMessage={query.length > 0 ? "No players found." : "Type a player name to search."}
+      suppressEmptyPopup={suppressEmptyPopup}
       autoFocus={autoFocus}
       className={className}
     />

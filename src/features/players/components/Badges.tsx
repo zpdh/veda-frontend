@@ -6,9 +6,9 @@ import { formatRank } from "../../../core/lib/format";
 import type { PlayerEntry } from "../api/types";
 
 const rankBadgeClasses: Record<number, string> = {
-  1: "border-rank-1-border bg-rank-1-surface text-rank-1 hover:border-rank-1",
-  2: "border-rank-2-border bg-rank-2-surface text-rank-2 hover:border-rank-2",
-  3: "border-rank-3-border bg-rank-3-surface text-rank-3 hover:border-rank-3",
+  1: "metal-gold hover:brightness-110",
+  2: "metal-silver hover:brightness-110",
+  3: "metal-bronze hover:brightness-110",
 };
 
 const neutralBadgeClasses =
