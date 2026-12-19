@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-surface-base: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-glass: var(--surface-glass);
+  --color-overlay-scrim: var(--overlay-scrim);
+
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-surface: var(--accent-surface);
+  --color-accent-border: var(--accent-border);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-rank-1: var(--rank-1);
+  --color-rank-1-surface: var(--rank-1-surface);
+  --color-rank-1-border: var(--rank-1-border);
+  --color-rank-2: var(--rank-2);
+  --color-rank-2-surface: var(--rank-2-surface);
+  --color-rank-2-border: var(--rank-2-border);
+  --color-rank-3: var(--rank-3);
+  --color-rank-3-surface: var(--rank-3-surface);
+  --color-rank-3-border: var(--rank-3-border);
+
+  --color-danger: var(--status-danger);
+  --color-danger-surface: var(--status-danger-surface);
+  --color-danger-border: var(--status-danger-border);
+  --color-success: var(--status-success);
+
+  --color-category-arena: var(--category-arena);
+  --color-category-boss: var(--category-boss);
+  --color-category-challenge: var(--category-challenge);
+  --color-category-combat: var(--category-combat);
+  --color-category-exploration: var(--category-exploration);
+  --color-category-guild: var(--category-guild);
+  --color-category-misc: var(--category-misc);
+  --color-category-parkour: var(--category-parkour);
+  --color-category-puzzle: var(--category-puzzle);
+  --color-category-shop: var(--category-shop);
+  --color-category-strike: var(--category-strike);
+  --color-category-zenith: var(--category-zenith);
+  --color-category-neutral: var(--category-neutral);
+
+  --radius-control: var(--corner-control);
+  --radius-card: var(--corner-card);
+  --radius-panel: var(--corner-panel);
+  --radius-pill: var(--corner-pill);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-overlay: var(--elevation-overlay);
+
+  --ease-standard: var(--motion-ease-standard);
+  --ease-emphasized: var(--motion-ease-emphasized);
+
+  --animate-fade-in: fade-in var(--motion-duration-base) var(--motion-ease-standard);
+  --animate-fade-in-fast: fade-in var(--motion-duration-fast) var(--motion-ease-standard);
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    background-color: var(--surface-base);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: var(--corner-pill);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .atmosphere-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .atmosphere-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 0%, var(--overlay-scrim-soft), transparent 60%),
+      linear-gradient(
+        to bottom,
+        var(--overlay-scrim) 0%,
+        var(--overlay-scrim-soft) 45%,
+        var(--overlay-scrim) 100%
+      );
+  }
+
+  .atmosphere-overlay-side {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      var(--overlay-scrim) 0%,
+      var(--overlay-clear) 35%,
+      var(--overlay-clear) 65%,
+      var(--overlay-scrim) 100%
+    );
+  }
+
+  .content-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 3.25rem;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
