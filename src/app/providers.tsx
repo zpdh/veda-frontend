@@ -2,6 +2,17 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { queryClient } from "../core/api/queryClient";
 import { ErrorState } from "../core/components/ErrorState";
+import {
+  RoutePrefetchContext,
+  type RoutePrefetchMap,
+} from "../core/hooks/usePrefetchRoute";
+import { prefetchLeaderboards } from "../features/leaderboards/prefetch";
+import { prefetchPlayers } from "../features/players/prefetch";
+
+const ROUTE_PREFETCH: RoutePrefetchMap = {
+  "/leaderboards": prefetchLeaderboards,
+  "/players": prefetchPlayers,
+};
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -49,7 +60,9 @@ export function AppProviders({ children, client }: AppProvidersProps) {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={client ?? queryClient}>
-        {children}
+        <RoutePrefetchContext.Provider value={ROUTE_PREFETCH}>
+          {children}
+        </RoutePrefetchContext.Provider>
       </QueryClientProvider>
     </ErrorBoundary>
   );

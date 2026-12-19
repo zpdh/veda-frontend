@@ -6,11 +6,8 @@ export const TEN_MINUTES = 10 * 60 * 1000;
 export const THIRTY_MINUTES = 30 * 60 * 1000;
 
 export function shouldRetry(failureCount: number, error: unknown): boolean {
-  if (error instanceof ApiError) {
-    // Never retry 4xx (including 404/422), except 408/429 which are transient.
-    if (error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 429) {
-      return false;
-    }
+  if (error instanceof ApiError && error.status >= 400 && error.status < 500) {
+    return false;
   }
   // One retry for network failures and 5xx responses.
   return failureCount < 1;

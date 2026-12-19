@@ -2,15 +2,9 @@ import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { cn } from "../../core/lib/cn";
 import { NAV_ITEMS, SITE_NAME } from "../../core/lib/constants";
-import { prefetchLeaderboards } from "../../features/leaderboards/prefetch";
-import { prefetchPlayers } from "../../features/players/prefetch";
+import { usePrefetchRoute } from "../../core/hooks/usePrefetchRoute";
 import { CloseIcon, MenuIcon } from "../../core/components/icons";
 import { MobileNav } from "./MobileNav";
-
-function prefetchFor(to: string) {
-  if (to === "/leaderboards") prefetchLeaderboards();
-  if (to === "/players") prefetchPlayers();
-}
 
 function desktopNavClass({ isActive }: { isActive: boolean }): string {
   return cn(
@@ -25,6 +19,7 @@ function desktopNavClass({ isActive }: { isActive: boolean }): string {
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const prefetchRoute = usePrefetchRoute();
   const locationKey = `${location.pathname}${location.search}`;
   const [lastLocationKey, setLastLocationKey] = useState(locationKey);
 
@@ -56,8 +51,8 @@ export function Header() {
               to={item.to}
               end={item.end}
               className={desktopNavClass}
-              onMouseEnter={() => prefetchFor(item.to)}
-              onFocus={() => prefetchFor(item.to)}
+              onMouseEnter={() => prefetchRoute(item.to)}
+              onFocus={() => prefetchRoute(item.to)}
             >
               {item.label}
             </NavLink>

@@ -3,10 +3,10 @@ import { ApiError } from "./errors";
 import { shouldRetry } from "./queryClient";
 
 describe("shouldRetry", () => {
-  it("never retries 4xx errors except transient ones", () => {
+  it("never retries 4xx errors", () => {
     expect(shouldRetry(0, new ApiError({ status: 404, code: "ERR_NOT_FOUND", message: "x" }))).toBe(false);
     expect(shouldRetry(0, new ApiError({ status: 422, code: "ERR_INVALID_REQUEST", message: "x" }))).toBe(false);
-    expect(shouldRetry(0, new ApiError({ status: 429, code: "ERR_RATE_LIMITED", message: "x" }))).toBe(true);
+    expect(shouldRetry(0, new ApiError({ status: 429, code: "ERR_RATE_LIMITED", message: "x" }))).toBe(false);
   });
 
   it("retries 5xx and network failures once", () => {

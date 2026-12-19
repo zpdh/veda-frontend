@@ -2,20 +2,16 @@ import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { cn } from "../../core/lib/cn";
 import { NAV_ITEMS } from "../../core/lib/constants";
-import { prefetchLeaderboards } from "../../features/leaderboards/prefetch";
-import { prefetchPlayers } from "../../features/players/prefetch";
+import { usePrefetchRoute } from "../../core/hooks/usePrefetchRoute";
 
 export interface MobileNavProps {
   open: boolean;
   onClose: () => void;
 }
 
-function prefetchFor(to: string) {
-  if (to === "/leaderboards") prefetchLeaderboards();
-  if (to === "/players") prefetchPlayers();
-}
-
 export function MobileNav({ open, onClose }: MobileNavProps) {
+  const prefetchRoute = usePrefetchRoute();
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -39,8 +35,8 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             to={item.to}
             end={item.end}
             onClick={onClose}
-            onMouseEnter={() => prefetchFor(item.to)}
-            onFocus={() => prefetchFor(item.to)}
+            onMouseEnter={() => prefetchRoute(item.to)}
+            onFocus={() => prefetchRoute(item.to)}
             className={({ isActive }) =>
               cn(
                 "rounded-control px-3 py-2.5 text-sm font-medium transition-colors duration-150 ease-standard",

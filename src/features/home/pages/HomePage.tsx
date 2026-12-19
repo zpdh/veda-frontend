@@ -3,8 +3,7 @@ import { buttonClassName } from "../../../core/lib/buttonStyles";
 import { Card, CardContent } from "../../../core/components/Card";
 import { ArrowRightIcon, CrownIcon, MedalIcon, UserIcon } from "../../../core/components/icons";
 import { SITE_TAGLINE } from "../../../core/lib/constants";
-import { prefetchLeaderboards } from "../../leaderboards/prefetch";
-import { prefetchPlayers } from "../../players/prefetch";
+import { usePrefetchRoute } from "../../../core/hooks/usePrefetchRoute";
 
 const FEATURES = [
   {
@@ -14,7 +13,6 @@ const FEATURES = [
     to: "/leaderboards",
     linkLabel: "Open leaderboards",
     icon: CrownIcon,
-    prefetch: prefetchLeaderboards,
   },
   {
     title: "Player profiles",
@@ -23,7 +21,6 @@ const FEATURES = [
     to: "/players",
     linkLabel: "Find a player",
     icon: UserIcon,
-    prefetch: prefetchPlayers,
   },
   {
     title: "Achievement progress",
@@ -32,11 +29,12 @@ const FEATURES = [
     to: "/players",
     linkLabel: "Search players",
     icon: MedalIcon,
-    prefetch: prefetchPlayers,
   },
 ] as const;
 
 export function HomePage() {
+  const prefetchRoute = usePrefetchRoute();
+
   return (
     <div className="flex flex-1 flex-col gap-16 animate-fade-in sm:gap-20">
       <section className="flex flex-col items-center pt-8 pb-2 text-center sm:pt-16">
@@ -53,8 +51,8 @@ export function HomePage() {
           <Link
             to="/leaderboards"
             className={buttonClassName("primary", "lg")}
-            onMouseEnter={prefetchLeaderboards}
-            onFocus={prefetchLeaderboards}
+            onMouseEnter={() => prefetchRoute("/leaderboards")}
+            onFocus={() => prefetchRoute("/leaderboards")}
           >
             Explore leaderboards
             <ArrowRightIcon className="size-4" />
@@ -62,8 +60,8 @@ export function HomePage() {
           <Link
             to="/players"
             className={buttonClassName("secondary", "lg")}
-            onMouseEnter={prefetchPlayers}
-            onFocus={prefetchPlayers}
+            onMouseEnter={() => prefetchRoute("/players")}
+            onFocus={() => prefetchRoute("/players")}
           >
             Search players
           </Link>
@@ -99,8 +97,8 @@ export function HomePage() {
                   </p>
                   <Link
                     to={feature.to}
-                    onMouseEnter={feature.prefetch}
-                    onFocus={feature.prefetch}
+                    onMouseEnter={() => prefetchRoute(feature.to)}
+                    onFocus={() => prefetchRoute(feature.to)}
                     className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-control text-sm font-medium text-accent transition-colors duration-150 ease-standard hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     {feature.linkLabel}
