@@ -1,0 +1,159 @@
+/*
+ * Veda design tokens — the ONLY file allowed to contain raw color literals.
+ *
+ * Layer 1: primitives (role-free scales).
+ * Layer 2: semantic tokens consumed by Tailwind via `@theme inline` in tailwind.css.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Neutral primitives */
+  --neutral-0: #ffffff;
+  --neutral-50: #f7f8fa;
+  --neutral-100: #eceff3;
+  --neutral-200: #d6dbe2;
+  --neutral-300: #b4bcc7;
+  --neutral-400: #8b94a1;
+  --neutral-500: #5b636e;
+  --neutral-600: #3a4048;
+  --neutral-700: #2b3036;
+  --neutral-750: #23272c;
+  --neutral-800: #1c1f23;
+  --neutral-850: #16181b;
+  --neutral-900: #111214;
+  --neutral-950: #0b0c0e;
+
+  /* Accent primitives */
+  --accent-100: #e0e5ff;
+  --accent-300: #b4bfff;
+  --accent-400: #8b9cff;
+  --accent-500: #6f82f5;
+  --accent-600: #5667d6;
+  --accent-800: #2b3466;
+  --accent-900: #1a1f3d;
+  --accent-950: #0a0f24;
+
+  /* Rank primitives (gold / silver / bronze) */
+  --gold-300: #f8d995;
+  --gold-400: #f5c66b;
+  --gold-500: #d9a548;
+  --gold-700: #6b5322;
+  --gold-900: #2a2213;
+  --silver-300: #e2e7ee;
+  --silver-400: #cbd2dc;
+  --silver-500: #9aa4b2;
+  --silver-700: #4a525e;
+  --silver-900: #1e2228;
+  --bronze-300: #f0bea0;
+  --bronze-400: #e09a6a;
+  --bronze-500: #b9774c;
+  --bronze-700: #5f3d28;
+  --bronze-900: #261a12;
+
+  /* Status primitives */
+  --danger-300: #fca5a5;
+  --danger-400: #f87171;
+  --danger-500: #dc4c4c;
+  --danger-700: #5c1f1f;
+  --danger-900: #2a1212;
+  --success-400: #4ade80;
+
+  /* Category hue primitives */
+  --hue-arena: #f472b6;
+  --hue-boss: #fb7185;
+  --hue-challenge: #fbbf24;
+  --hue-combat: #f97316;
+  --hue-exploration: #34d399;
+  --hue-guild: #a78bfa;
+  --hue-misc: #94a3b8;
+  --hue-parkour: #38bdf8;
+  --hue-puzzle: #2dd4bf;
+  --hue-shop: #eab308;
+  --hue-strike: #818cf8;
+  --hue-zenith: #c084fc;
+  --hue-neutral: #8b94a1;
+
+  /* Semantic surfaces */
+  --surface-base: var(--neutral-950);
+  --surface-raised: var(--neutral-900);
+  --surface-overlay: var(--neutral-850);
+  --surface-subtle: var(--neutral-850);
+  --surface-hover: var(--neutral-800);
+  --surface-glass: rgba(17, 18, 20, 0.72);
+  --overlay-scrim: rgba(11, 12, 14, 0.88);
+  --overlay-scrim-soft: rgba(11, 12, 14, 0.55);
+  --overlay-clear: rgba(11, 12, 14, 0);
+
+  /* Semantic borders */
+  --border-subtle: var(--neutral-700);
+  --border-strong: var(--neutral-500);
+
+  /* Semantic text */
+  --text-primary: var(--neutral-50);
+  --text-secondary: var(--neutral-300);
+  --text-muted: var(--neutral-400);
+
+  /* Semantic accent */
+  --accent: var(--accent-400);
+  --accent-hover: var(--accent-300);
+  --accent-foreground: var(--accent-950);
+  --accent-surface: var(--accent-900);
+  --accent-border: var(--accent-800);
+  --focus-ring: var(--accent-300);
+
+  /* Semantic rank */
+  --rank-1: var(--gold-400);
+  --rank-1-surface: var(--gold-900);
+  --rank-1-border: var(--gold-700);
+  --rank-2: var(--silver-400);
+  --rank-2-surface: var(--silver-900);
+  --rank-2-border: var(--silver-700);
+  --rank-3: var(--bronze-400);
+  --rank-3-surface: var(--bronze-900);
+  --rank-3-border: var(--bronze-700);
+
+  /* Semantic status */
+  --status-danger: var(--danger-300);
+  --status-danger-surface: var(--danger-900);
+  --status-danger-border: var(--danger-700);
+  --status-success: var(--success-400);
+
+  /* Semantic category colors */
+  --category-arena: var(--hue-arena);
+  --category-boss: var(--hue-boss);
+  --category-challenge: var(--hue-challenge);
+  --category-combat: var(--hue-combat);
+  --category-exploration: var(--hue-exploration);
+  --category-guild: var(--hue-guild);
+  --category-misc: var(--hue-misc);
+  --category-parkour: var(--hue-parkour);
+  --category-puzzle: var(--hue-puzzle);
+  --category-shop: var(--hue-shop);
+  --category-strike: var(--hue-strike);
+  --category-zenith: var(--hue-zenith);
+  --category-neutral: var(--hue-neutral);
+
+  /* Elevation */
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --shadow-color-soft: rgba(0, 0, 0, 0.28);
+  --elevation-card: 0 1px 2px var(--shadow-color-soft), 0 10px 28px -14px var(--shadow-color);
+  --elevation-overlay: 0 18px 48px -16px var(--shadow-color);
+
+  /* Radius scale */
+  --corner-control: 0.5rem;
+  --corner-card: 0.875rem;
+  --corner-panel: 1.125rem;
+  --corner-pill: 9999px;
+
+  /* Motion scale */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 360ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.15);
+
+  /* Spacing scale */
+  --space-page: clamp(1rem, 4vw, 2.5rem);
+  --space-section: clamp(1.5rem, 4vw, 2.75rem);
+  --header-height: 4rem;
+}
