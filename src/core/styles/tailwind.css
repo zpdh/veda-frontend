@@ -1,0 +1,312 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--type-mono);
+
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1rem;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1rem;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.125rem;
+
+  --color-surface-base: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-glass: var(--surface-glass);
+  --color-overlay-scrim: var(--overlay-scrim);
+
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-surface: var(--accent-surface);
+  --color-accent-border: var(--accent-border);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-rank-1: var(--rank-1);
+  --color-rank-1-surface: var(--rank-1-surface);
+  --color-rank-1-border: var(--rank-1-border);
+  --color-rank-2: var(--rank-2);
+  --color-rank-2-surface: var(--rank-2-surface);
+  --color-rank-2-border: var(--rank-2-border);
+  --color-rank-3: var(--rank-3);
+  --color-rank-3-surface: var(--rank-3-surface);
+  --color-rank-3-border: var(--rank-3-border);
+
+  --color-danger: var(--status-danger);
+  --color-danger-surface: var(--status-danger-surface);
+  --color-danger-border: var(--status-danger-border);
+  --color-success: var(--status-success);
+
+  --color-category-arena: var(--category-arena);
+  --color-category-boss: var(--category-boss);
+  --color-category-challenge: var(--category-challenge);
+  --color-category-combat: var(--category-combat);
+  --color-category-exploration: var(--category-exploration);
+  --color-category-guild: var(--category-guild);
+  --color-category-misc: var(--category-misc);
+  --color-category-parkour: var(--category-parkour);
+  --color-category-puzzle: var(--category-puzzle);
+  --color-category-shop: var(--category-shop);
+  --color-category-strike: var(--category-strike);
+  --color-category-zenith: var(--category-zenith);
+  --color-category-neutral: var(--category-neutral);
+
+  --radius-control: var(--corner-control);
+  --radius-card: var(--corner-card);
+  --radius-panel: var(--corner-panel);
+  --radius-pill: var(--corner-pill);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-overlay: var(--elevation-overlay);
+
+  --ease-standard: var(--motion-ease-standard);
+  --ease-emphasized: var(--motion-ease-emphasized);
+
+  --animate-fade-in: fade-in var(--motion-duration-base) var(--motion-ease-standard);
+  --animate-fade-in-fast: fade-in var(--motion-duration-fast) var(--motion-ease-standard);
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    background-color: var(--surface-base);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: var(--corner-control);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Small uppercase monospace metadata — eyebrows, table headers, KPI labels */
+  .mono-label {
+    font-family: var(--type-mono);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Broadcast-style page titles: Inter heavy, uppercase, tight */
+  .display-caps {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  /* Metallic medal fills — used by rank badges and top-3 rows */
+  .metal-gold {
+    background-image: var(--metal-gold-fill);
+    color: var(--metal-gold-ink);
+    border-color: var(--metal-gold-shadow);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--neutral-0) 35%, transparent),
+      0 0 8px color-mix(in srgb, var(--metal-gold) 14%, transparent);
+  }
+
+  .metal-silver {
+    background-image: var(--metal-silver-fill);
+    color: var(--metal-silver-ink);
+    border-color: var(--metal-silver-shadow);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--neutral-0) 40%, transparent),
+      0 0 8px color-mix(in srgb, var(--metal-silver) 12%, transparent);
+  }
+
+  .metal-bronze {
+    background-image: var(--metal-bronze-fill);
+    color: var(--metal-bronze-ink);
+    border-color: var(--metal-bronze-shadow);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--neutral-0) 30%, transparent),
+      0 0 8px color-mix(in srgb, var(--metal-bronze) 14%, transparent);
+  }
+
+  .rank-row-1 {
+    background-image: var(--metal-gold-fill);
+    border-bottom-color: color-mix(in srgb, var(--metal-gold-shadow) 55%, transparent);
+  }
+
+  .rank-row-1 td,
+  .rank-row-1 a,
+  .rank-row-1 .rank-number {
+    color: var(--metal-gold-ink);
+  }
+
+  .rank-row-1 a:hover {
+    color: var(--metal-gold-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .rank-row-2 {
+    background-image: var(--metal-silver-fill);
+    border-bottom-color: color-mix(in srgb, var(--metal-silver-shadow) 55%, transparent);
+  }
+
+  .rank-row-2 td,
+  .rank-row-2 a,
+  .rank-row-2 .rank-number {
+    color: var(--metal-silver-ink);
+  }
+
+  .rank-row-2 a:hover {
+    color: var(--metal-silver-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .rank-row-3 {
+    background-image: var(--metal-bronze-fill);
+    border-bottom-color: color-mix(in srgb, var(--metal-bronze-shadow) 55%, transparent);
+  }
+
+  .rank-row-3 td,
+  .rank-row-3 a,
+  .rank-row-3 .rank-number {
+    color: var(--metal-bronze-ink);
+  }
+
+  .rank-row-3 a:hover {
+    color: var(--metal-bronze-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .atmosphere-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    opacity: 0.55;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .atmosphere-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        to bottom,
+        var(--overlay-scrim-soft) 0%,
+        var(--overlay-scrim-soft) 30%,
+        var(--overlay-scrim) 64%,
+        var(--surface-base) 100%
+      );
+  }
+
+  .atmosphere-overlay-side {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      var(--overlay-scrim-soft) 0%,
+      var(--overlay-clear) 28%,
+      var(--overlay-clear) 72%,
+      var(--overlay-scrim-soft) 100%
+    );
+  }
+
+  .content-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 3.25rem;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

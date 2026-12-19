@@ -1,0 +1,200 @@
+/*
+ * Veda design tokens — the ONLY file allowed to contain raw color literals.
+ *
+ * Visual language: Veda heritage (near-black, gold, hairline borders) with
+ * statlocker-style density and sharp corners.
+ *
+ * Layer 1: primitives (role-free scales).
+ * Layer 2: semantic tokens consumed by Tailwind via `@theme inline` in tailwind.css.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Typography */
+  --type-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", "SF Mono", Menlo, Consolas,
+    monospace;
+
+  /* Neutral primitives — near-black scale anchored on the original Veda palette */
+  --neutral-0: #ffffff;
+  --neutral-50: #f5f5f0;
+  --neutral-100: #e6e6df;
+  --neutral-200: #c9c9c1;
+  --neutral-300: #b0b0a8;
+  --neutral-400: #8a8a82;
+  --neutral-500: #5c5c56;
+  --neutral-600: #3d3d38;
+  --neutral-700: #262624;
+  --neutral-750: #1e1e1c;
+  --neutral-800: #1a1a19;
+  --neutral-825: #161615;
+  --neutral-850: #141413;
+  --neutral-900: #0f0f0f;
+  --neutral-950: #0a0a0a;
+
+  /* Accent primitives — Veda gold */
+  --gold-100: #fff1d6;
+  --gold-300: #ffd88f;
+  --gold-400: #fac775;
+  --gold-500: #e0a84e;
+  --gold-700: #6b5322;
+  --gold-900: #2a2113;
+  --ink-on-gold: #1a1408;
+
+  /* Rank primitives (gold / silver / bronze — metallic medal tones) */
+  --metal-gold-light: #fff3b8;
+  --metal-gold: #ffcf4a;
+  --metal-gold-deep: #d9971a;
+  --metal-gold-shadow: #7a4f08;
+  --metal-gold-ink: #2a1c03;
+  --metal-gold-fill: linear-gradient(
+    135deg,
+    #ffe9a8 0%,
+    #ffcf4a 38%,
+    #e6a92a 68%,
+    #f5c85c 100%
+  );
+
+  --metal-silver-light: #f4f7fb;
+  --metal-silver: #c9d2de;
+  --metal-silver-deep: #8b97a8;
+  --metal-silver-shadow: #4a5566;
+  --metal-silver-ink: #171c24;
+  --metal-silver-fill: linear-gradient(
+    135deg,
+    #e8edf4 0%,
+    #c9d2de 38%,
+    #a7b3c4 68%,
+    #d3dae5 100%
+  );
+
+  --metal-bronze-light: #ffd9b8;
+  --metal-bronze: #ea9556;
+  --metal-bronze-deep: #b5612a;
+  --metal-bronze-shadow: #6b3412;
+  --metal-bronze-ink: #241105;
+  --metal-bronze-fill: linear-gradient(
+    135deg,
+    #f7c79c 0%,
+    #e68f52 38%,
+    #c26b32 68%,
+    #eaa066 100%
+  );
+
+  --silver-300: #f4f7fb;
+  --silver-400: #c9d2de;
+  --silver-500: #8b97a8;
+  --silver-700: #4a5566;
+  --silver-900: #1c222b;
+  --bronze-300: #ffd9b8;
+  --bronze-400: #ea9556;
+  --bronze-500: #b5612a;
+  --bronze-700: #6b3412;
+  --bronze-900: #2b180d;
+
+  /* Status primitives */
+  --danger-300: #fca5a5;
+  --danger-400: #f87171;
+  --danger-500: #dc4c4c;
+  --danger-700: #5c1f1f;
+  --danger-900: #2a1212;
+  --success-400: #6ee7a0;
+
+  /* Category hue primitives (data markers only) */
+  --hue-arena: #f472b6;
+  --hue-boss: #fb7185;
+  --hue-challenge: #fbbf24;
+  --hue-combat: #f97316;
+  --hue-exploration: #34d399;
+  --hue-guild: #a78bfa;
+  --hue-misc: #94a3b8;
+  --hue-parkour: #38bdf8;
+  --hue-puzzle: #2dd4bf;
+  --hue-shop: #eab308;
+  --hue-strike: #818cf8;
+  --hue-zenith: #c084fc;
+  --hue-neutral: #8b94a1;
+
+  /* Semantic surfaces */
+  --surface-base: var(--neutral-950);
+  --surface-raised: var(--neutral-850);
+  --surface-overlay: var(--neutral-800);
+  --surface-subtle: var(--neutral-825);
+  --surface-hover: var(--neutral-750);
+  --surface-glass: rgba(10, 10, 10, 0.86);
+  --overlay-scrim: rgba(10, 10, 10, 0.88);
+  --overlay-scrim-soft: rgba(10, 10, 10, 0.5);
+  --overlay-clear: rgba(10, 10, 10, 0);
+
+  /* Semantic borders */
+  --border-subtle: var(--neutral-700);
+  --border-strong: var(--neutral-600);
+
+  /* Semantic text */
+  --text-primary: var(--neutral-50);
+  --text-secondary: var(--neutral-300);
+  --text-muted: var(--neutral-400);
+
+  /* Semantic accent — single signal color */
+  --accent: var(--gold-400);
+  --accent-hover: var(--gold-300);
+  --accent-foreground: var(--ink-on-gold);
+  --accent-surface: var(--gold-900);
+  --accent-border: var(--gold-700);
+  --focus-ring: var(--gold-300);
+
+  /* Semantic rank — metallic medals */
+  --rank-1: var(--metal-gold);
+  --rank-1-surface: var(--gold-900);
+  --rank-1-border: var(--metal-gold-shadow);
+  --rank-2: var(--metal-silver);
+  --rank-2-surface: var(--silver-900);
+  --rank-2-border: var(--metal-silver-shadow);
+  --rank-3: var(--metal-bronze);
+  --rank-3-surface: var(--bronze-900);
+  --rank-3-border: var(--metal-bronze-shadow);
+
+  /* Semantic status */
+  --status-danger: var(--danger-300);
+  --status-danger-surface: var(--danger-900);
+  --status-danger-border: var(--danger-700);
+  --status-success: var(--success-400);
+
+  /* Semantic category colors */
+  --category-arena: var(--hue-arena);
+  --category-boss: var(--hue-boss);
+  --category-challenge: var(--hue-challenge);
+  --category-combat: var(--hue-combat);
+  --category-exploration: var(--hue-exploration);
+  --category-guild: var(--hue-guild);
+  --category-misc: var(--hue-misc);
+  --category-parkour: var(--hue-parkour);
+  --category-puzzle: var(--hue-puzzle);
+  --category-shop: var(--hue-shop);
+  --category-strike: var(--hue-strike);
+  --category-zenith: var(--hue-zenith);
+  --category-neutral: var(--hue-neutral);
+
+  /* Elevation — flat, hairline-driven; only overlays cast a shadow */
+  --shadow-color: rgba(0, 0, 0, 0.65);
+  --shadow-color-soft: rgba(0, 0, 0, 0.3);
+  --elevation-card: none;
+  --elevation-overlay: 0 16px 40px var(--shadow-color);
+
+  /* Radius scale — sharp and compact */
+  --corner-control: 2px;
+  --corner-card: 2px;
+  --corner-panel: 2px;
+  --corner-pill: 2px;
+
+  /* Motion scale */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 360ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.15);
+
+  /* Spacing scale */
+  --space-page: clamp(1rem, 4vw, 2.5rem);
+  --space-section: clamp(1.5rem, 4vw, 2.75rem);
+  --header-height: 3.5rem;
+}

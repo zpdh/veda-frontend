@@ -1,11 +1,20 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./styles/tailwind.css";
+import { RouterProvider } from "react-router-dom";
 import "@fontsource-variable/inter";
-import App from "./App";
+import "./core/styles/tailwind.css";
+import { AppProviders } from "./app/providers";
+import { router } from "./app/router";
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root");
+if (!rootElement) {
+  throw new Error("Root element #root not found");
+}
+
+createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   </StrictMode>,
 );
