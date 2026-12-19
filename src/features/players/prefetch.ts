@@ -1,3 +1,4 @@
 export function prefetchPlayers(): void {
-  // Wired up by the players feature slice.
+  void import("./pages/PlayersPage");
+  void import("./pages/PlayerPage");
 }
