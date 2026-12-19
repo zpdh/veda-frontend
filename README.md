@@ -1,32 +1,88 @@
-# React + TypeScript + Vite
+# Veda frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web client for **Veda**, a Monumenta data tracker. It presents:
 
-Currently, two official plugins are available:
+- **Leaderboards** for every Monumenta objective, grouped by category with a searchable picker, paginated scores and shareable URLs.
+- **Global Veda weight** standings as the default leaderboard view.
+- **Player profiles** with Veda weight, global rank, board entries, top-10 badges and per-objective rankings.
+- **Achievement progress** (completed advancements against the current eligible total) on player profiles.
+- No playtime tracking — Veda intentionally does not display or request playtime data.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + TypeScript (strict)
+- Vite 8
+- React Router 7 data router with lazy-loaded route chunks
+- TanStack Query 5
+- Tailwind CSS 4 with semantic design tokens
+- Vitest + Testing Library + MSW for unit/integration tests
+- Playwright for end-to-end smoke tests
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Routes
 
-## Expanding the Oxlint configuration
+| Route | Description |
+| --- | --- |
+| `/` | Home page with links to leaderboards and players |
+| `/leaderboards?objective=&category=&page=` | Global weight board or an objective leaderboard |
+| `/players?q=` | Player search |
+| `/players/:playerName` | Player profile |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+The app calls the backend under `/api/v1` (`/leaderboards`, `/leaderboards/weight`, `/leaderboards/{objective}`, `/players`, `/players/{player}`, `/players/{player}/achievements`).
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Project structure
+
+```
+src/
+  app/          # Router, layout, providers, error/not-found pages
+  core/         # API client, shared components, hooks, lib helpers, styles/tokens
+  features/     # home, leaderboards, players, advancements (api/components/pages)
+  test/         # Vitest setup and MSW handlers/server
+e2e/            # Playwright smoke specs and mocked API support
+scripts/        # check-colors.mjs design token / contrast checker
+public/         # Static assets (favicon)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Type-check with `tsc -b` and build production bundle |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run Oxlint |
+| `npm run typecheck` | Run TypeScript project build checks |
+| `npm run test` | Run Vitest suite once |
+| `npm run test:watch` | Run Vitest in watch mode |
+| `npm run test:e2e` | Run Playwright smoke tests (starts Vite dev server on `127.0.0.1:4173`) |
+| `npm run check:colors` | Enforce design token usage and AA contrast |
+
+## Environment variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `VITE_API_URL` | empty | API base URL. When empty, requests go to the current origin (relative `/api/v1/...`). Set to an absolute URL for split deployments. |
+| `VITE_API_PROXY_TARGET` | `http://localhost:8000` | Vite dev server proxy target for `/api` requests. |
+
+## Design tokens
+
+- Raw color literals (`#hex`, `rgb()`, `hsl()`, arbitrary color utilities) are **only** allowed in `src/core/styles/tokens.css`.
+- `src/core/styles/tailwind.css` maps semantic tokens into Tailwind theme utilities.
+- Category colors are resolved through the typed `categoryToken()` map in `src/core/lib/categoryToken.ts` with a neutral fallback; components must never invent inline colors.
+- `npm run check:colors` scans `src/`, `index.html` and `public/` for raw colors and verifies WCAG AA contrast for semantic text/surface token pairs.
+
+## Testing
+
+- **Vitest + MSW**: unit and integration tests live next to the code (`*.test.ts(x)`), with shared handlers in `src/test/msw/handlers.ts`.
+- **Playwright**: `e2e/` contains smoke tests for the home page, leaderboards (global weight, objective selection, pagination, deep links, category chips, error retry) and player profiles/search. Tests mock `/api/v1/**` with `page.route` so no backend is required.
+  - First run requires a browser: `npx playwright install chromium`.
+  - Config starts `npm run dev -- --host 127.0.0.1 --port 4173` and reuses an existing server when not in CI.
+
+## Deployment
+
+- **Vercel** (`vercel.json`): SPA rewrite to `/index.html` for client routes (API paths excluded) and immutable long-term caching for `/assets/*`.
+- **Docker** (`Dockerfile`): multi-stage build on `node:24-alpine`; pass `--build-arg VITE_API_URL=...` to bake the API URL into the bundle. Runtime image is `nginx:alpine`.
+- **nginx** (`nginx.conf`): SPA fallback to `index.html`, gzip for text/CSS/JS/JSON/SVG, immutable caching for `/assets/`, and `no-cache` for `index.html`.
+
+## CI
+
+`.github/workflows/ci.yml` runs on pushes and pull requests to `dev`/`main`: `npm ci`, `check:colors`, `lint`, `typecheck`, `test`, `build`, Playwright Chromium install and `test:e2e`.
