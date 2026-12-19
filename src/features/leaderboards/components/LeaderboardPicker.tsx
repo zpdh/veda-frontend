@@ -11,6 +11,7 @@ export interface LeaderboardPickerProps {
   category: string | null;
   onSelect: (objectiveId: string) => void;
   loading?: boolean;
+  hideLabel?: boolean;
   className?: string;
 }
 
@@ -23,6 +24,7 @@ export function LeaderboardPicker({
   category,
   onSelect,
   loading = false,
+  hideLabel = false,
   className,
 }: LeaderboardPickerProps) {
   const [search, setSearch] = useState("");
@@ -79,6 +81,7 @@ export function LeaderboardPicker({
         onSelect(option.value);
       }}
       loading={loading}
+      hideLabel={hideLabel}
       emptyMessage="No leaderboards match your search."
       className={className}
     />

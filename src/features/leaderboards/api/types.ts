@@ -17,6 +17,9 @@ export interface WeightEntry {
 
 export interface WeightLeaderboardResponse {
   generatedAt: string;
+  page: number;
+  limit: number;
+  total: number;
   entries: WeightEntry[];
 }
 
