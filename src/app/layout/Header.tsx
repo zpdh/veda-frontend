@@ -33,12 +33,9 @@ export function Header() {
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           to="/"
-          className="group inline-flex items-center gap-2.5 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+          className="inline-flex items-center rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           aria-label={`${SITE_NAME} home`}
         >
-          <span className="flex size-7 items-center justify-center rounded-none bg-accent font-mono text-xs font-bold text-accent-foreground transition-colors duration-150 ease-standard group-hover:bg-accent-hover">
-            V
-          </span>
           <span className="text-base font-extrabold tracking-[0.2em] text-primary uppercase">
             {SITE_NAME}
           </span>

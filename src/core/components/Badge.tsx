@@ -13,9 +13,9 @@ export type BadgeVariant =
 const variantClasses: Record<BadgeVariant, string> = {
   neutral: "border-subtle bg-surface-subtle text-secondary",
   accent: "border-accent-border bg-accent-surface text-accent",
-  rank1: "border-rank-1-border bg-rank-1-surface text-rank-1",
-  rank2: "border-rank-2-border bg-rank-2-surface text-rank-2",
-  rank3: "border-rank-3-border bg-rank-3-surface text-rank-3",
+  rank1: "metal-gold",
+  rank2: "metal-silver",
+  rank3: "metal-bronze",
   danger: "border-danger-border bg-danger-surface text-danger",
   success: "border-subtle bg-surface-subtle text-success",
 };

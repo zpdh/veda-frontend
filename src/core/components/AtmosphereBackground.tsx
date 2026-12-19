@@ -19,17 +19,21 @@ const SOURCES = {
 export interface AtmosphereBackgroundProps {
   variant?: keyof typeof SOURCES;
   priority?: boolean;
+  fullHeight?: boolean;
 }
 
 export function AtmosphereBackground({
   variant = "main",
   priority = false,
+  fullHeight = false,
 }: AtmosphereBackgroundProps) {
   const source = SOURCES[variant];
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[68vh] max-h-[720px] min-h-[420px] overflow-hidden"
+      className={`pointer-events-none absolute inset-x-0 top-0 z-0 overflow-hidden ${
+        fullHeight ? "h-svh" : "h-[68vh] max-h-[720px] min-h-[420px]"
+      }`}
     >
       <img
         src={source.src}
@@ -42,7 +46,6 @@ export function AtmosphereBackground({
       />
       <div className="atmosphere-overlay" />
       <div className="atmosphere-overlay-side" />
-      <div className="hero-grid absolute inset-0" />
     </div>
   );
 }

@@ -40,17 +40,56 @@
   --gold-900: #2a2113;
   --ink-on-gold: #1a1408;
 
-  /* Rank primitives (gold / silver / bronze — original Veda metals) */
-  --silver-300: #e4e2da;
-  --silver-400: #d3d1c7;
-  --silver-500: #9a9890;
-  --silver-700: #4a4944;
-  --silver-900: #1c1c1a;
-  --bronze-300: #f7c0a8;
-  --bronze-400: #f0997b;
-  --bronze-500: #c46f52;
-  --bronze-700: #6b3d28;
-  --bronze-900: #261811;
+  /* Rank primitives (gold / silver / bronze — metallic medal tones) */
+  --metal-gold-light: #fff3b8;
+  --metal-gold: #ffcf4a;
+  --metal-gold-deep: #d9971a;
+  --metal-gold-shadow: #7a4f08;
+  --metal-gold-ink: #2a1c03;
+  --metal-gold-fill: linear-gradient(
+    135deg,
+    #ffe9a8 0%,
+    #ffcf4a 38%,
+    #e6a92a 68%,
+    #f5c85c 100%
+  );
+
+  --metal-silver-light: #f4f7fb;
+  --metal-silver: #c9d2de;
+  --metal-silver-deep: #8b97a8;
+  --metal-silver-shadow: #4a5566;
+  --metal-silver-ink: #171c24;
+  --metal-silver-fill: linear-gradient(
+    135deg,
+    #e8edf4 0%,
+    #c9d2de 38%,
+    #a7b3c4 68%,
+    #d3dae5 100%
+  );
+
+  --metal-bronze-light: #ffd9b8;
+  --metal-bronze: #ea9556;
+  --metal-bronze-deep: #b5612a;
+  --metal-bronze-shadow: #6b3412;
+  --metal-bronze-ink: #241105;
+  --metal-bronze-fill: linear-gradient(
+    135deg,
+    #f7c79c 0%,
+    #e68f52 38%,
+    #c26b32 68%,
+    #eaa066 100%
+  );
+
+  --silver-300: #f4f7fb;
+  --silver-400: #c9d2de;
+  --silver-500: #8b97a8;
+  --silver-700: #4a5566;
+  --silver-900: #1c222b;
+  --bronze-300: #ffd9b8;
+  --bronze-400: #ea9556;
+  --bronze-500: #b5612a;
+  --bronze-700: #6b3412;
+  --bronze-900: #2b180d;
 
   /* Status primitives */
   --danger-300: #fca5a5;
@@ -103,16 +142,16 @@
   --accent-border: var(--gold-700);
   --focus-ring: var(--gold-300);
 
-  /* Semantic rank */
-  --rank-1: var(--gold-400);
+  /* Semantic rank — metallic medals */
+  --rank-1: var(--metal-gold);
   --rank-1-surface: var(--gold-900);
-  --rank-1-border: var(--gold-700);
-  --rank-2: var(--silver-400);
+  --rank-1-border: var(--metal-gold-shadow);
+  --rank-2: var(--metal-silver);
   --rank-2-surface: var(--silver-900);
-  --rank-2-border: var(--silver-700);
-  --rank-3: var(--bronze-400);
+  --rank-2-border: var(--metal-silver-shadow);
+  --rank-3: var(--metal-bronze);
   --rank-3-surface: var(--bronze-900);
-  --rank-3-border: var(--bronze-700);
+  --rank-3-border: var(--metal-bronze-shadow);
 
   /* Semantic status */
   --status-danger: var(--danger-300);
